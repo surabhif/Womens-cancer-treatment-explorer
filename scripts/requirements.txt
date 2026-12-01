@@ -1,0 +1,17 @@
+# Lightweight deps for export + unit tests (no torch required for CI export tests).
+pytest>=8.0
+pyyaml>=6.0
+nbformat>=5.9
+
+# Optional heavy stack for Colab / local GPU precompute (install on L4 runtime):
+# torch  (with CUDA matching the Colab L4 image)
+# transformers
+# accelerate
+# safetensors
+# huggingface_hub
+# datasets
+# pandas
+# numpy
+# scipy
+# scanpy
+# anndata

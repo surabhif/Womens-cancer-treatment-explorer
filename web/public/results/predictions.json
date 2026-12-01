@@ -1,0 +1,9 @@
+{
+  "conditions": [],
+  "message": "Awaiting Colab BF16 precompute run. Predictions will appear after notebooks/01_cellgemma_precompute.ipynb exports this file.",
+  "schema_version": "1.0.0",
+  "run_id": "run_scaffold_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T19:55:35.632787+00:00"
+}

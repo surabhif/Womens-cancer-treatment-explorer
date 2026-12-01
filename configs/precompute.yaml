@@ -1,0 +1,90 @@
+# Lean Colab L4 precompute grid for Women's Cancer Virtual Treatment Explorer.
+# Default: 4 core lines × 8 drugs × 3 doses = 96 conditions.
+# Toggle AN3 CA and Anastrozole via include_* flags without inventing coverage.
+
+schema_version: "1.0.0"
+model_id: "google/cellgemma-e4b"
+decoder_subdir: "decoders/tahoe"
+precision: "bfloat16"
+min_vram_gb: 20
+target_hardware: "Google Colab Pay-As-You-Go L4 24GB"
+
+doses_um: [0.05, 0.5, 5.0]
+
+cell_lines:
+  core:
+    - id: "HEC-1-A"
+      tissue: "Uterus / endometrial"
+      approx_cells: 2770000
+      include_by_default: true
+    - id: "C-33 A"
+      tissue: "Cervix"
+      approx_cells: 1600000
+      include_by_default: true
+    - id: "BT-474"
+      tissue: "Breast (HER2+/ER+)"
+      approx_cells: 1320000
+      include_by_default: true
+    - id: "HS-578T"
+      tissue: "Breast (triple-negative)"
+      approx_cells: 1770000
+      include_by_default: true
+  optional:
+    - id: "AN3 CA"
+      tissue: "Uterus / endometrial"
+      approx_cells: 630000
+      include_by_default: false
+  unavailable_documented:
+    - id: "TOV-21G"
+      note: "Ovarian line listed in Tahoe metadata but 0 cells — no ovarian coverage."
+    - id: "KLE"
+      note: "0 cells in Tahoe-100M metadata — excluded."
+    - id: "MCF-7"
+      note: "Not present in Tahoe-100M — never claim MCF-7 coverage."
+
+drugs:
+  core:
+    - name: "Fulvestrant"
+      include_by_default: true
+    - name: "Palbociclib"
+      include_by_default: true
+    - name: "Olaparib"
+      include_by_default: true
+    - name: "Lapatinib"
+      include_by_default: true
+    - name: "Neratinib"
+      include_by_default: true
+    - name: "Alpelisib"
+      include_by_default: true
+    - name: "Paclitaxel"
+      include_by_default: true
+    - name: "Doxorubicin"
+      include_by_default: true
+  optional:
+    - name: "Anastrozole"
+      include_by_default: false
+  not_in_tahoe:
+    - name: "Tamoxifen"
+      note: "Tamoxifen is not in Tahoe-100M — do not include."
+
+smoke_test:
+  - cell_line: "BT-474"
+    drug: "Fulvestrant"
+    dose_um: 0.5
+  - cell_line: "BT-474"
+    drug: "Lapatinib"
+    dose_um: 0.5
+
+normalization:
+  # Reconstruct A549 DMSO pseudobulk and compare against bundled controls_sample.json
+  reference_control_cell_line: "A549"
+  library_size_target: null  # use CellGemma / Tahoe convention from sample
+  transform: "log1p"
+
+checkpointing:
+  drive_subdir: "WomensCancerExplorer/checkpoints"
+  resume: true
+
+export:
+  web_results_dir: "web/public/results"
+  top_n_genes: 50

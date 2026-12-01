@@ -1,0 +1,32 @@
+{
+  "cell_lines": [
+    {
+      "id": "BT-474",
+      "tissue": "Breast (HER2+/ER+)",
+      "approx_cells": 1320000,
+      "in_default_grid": true,
+      "has_tahoe_cells": true
+    },
+    {
+      "id": "HS-578T",
+      "tissue": "Breast (triple-negative)",
+      "approx_cells": 1770000,
+      "in_default_grid": true,
+      "has_tahoe_cells": true
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "MCF-7",
+      "tissue": "Breast",
+      "approx_cells": 0,
+      "has_tahoe_cells": false,
+      "note": "Not present in Tahoe-100M — never claim MCF-7 coverage."
+    }
+  ],
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T00:00:00+00:00"
+}

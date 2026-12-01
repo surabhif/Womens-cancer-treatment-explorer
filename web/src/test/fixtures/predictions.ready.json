@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "top_up": [
+        { "gene": "ESR1", "score": 1.25 },
+        { "gene": "PGR", "score": 0.9 },
+        { "gene": "TFF1", "score": 0.7 }
+      ],
+      "top_down": [
+        { "gene": "MKI67", "score": -1.1 },
+        { "gene": "CCNB1", "score": -0.85 },
+        { "gene": "TOP2A", "score": -0.6 }
+      ],
+      "lfc": {
+        "ESR1": 1.25,
+        "PGR": 0.9,
+        "TFF1": 0.7,
+        "MKI67": -1.1,
+        "CCNB1": -0.85,
+        "TOP2A": -0.6
+      },
+      "status": "ok"
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "dose_um": 0.5,
+      "top_up": [{ "gene": "DDIT3", "score": 0.8 }],
+      "top_down": [{ "gene": "ERBB2", "score": -1.4 }],
+      "lfc": { "DDIT3": 0.8, "ERBB2": -1.4 },
+      "status": "ok"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_ready_0001",
+  "status": "ready",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T00:00:00+00:00"
+}
