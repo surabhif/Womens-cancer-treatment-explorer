@@ -1,17 +1,21 @@
-# Lightweight deps for export + unit tests (no torch required for CI export tests).
+# Lightweight deps for export + unit tests.
 pytest>=8.0
 pyyaml>=6.0
 nbformat>=5.9
+numpy>=1.26
+packaging>=23.0
+safetensors>=0.4
+huggingface_hub>=0.24
+pandas>=2.0
+pyarrow>=14.0
+
+# ExpressionDecoder unit tests (CPU is enough).
+torch>=2.2
 
 # Optional heavy stack for Colab / local GPU precompute (install on L4 runtime):
-# torch  (with CUDA matching the Colab L4 image)
 # transformers
 # accelerate
-# safetensors
-# huggingface_hub
 # datasets
-# pandas
-# numpy
 # scipy
 # scanpy
 # anndata

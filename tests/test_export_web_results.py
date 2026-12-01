@@ -115,6 +115,7 @@ class TestPipelineHelpers(unittest.TestCase):
         self.assertIn("Source: GAPDH ACTB", body)
         self.assertIn("Mean Global prediction: GAPDH TP53", body)
         self.assertTrue(body.rstrip().endswith("Target:"))
+        self.assertNotIn("You are a biologist specializing", body)
         wrapped = pipe.wrap_turn_prompt(body)
         self.assertTrue(wrapped.startswith("<bos><|turn>user\n"))
         self.assertIn("<turn|>\n<|turn>model\n", wrapped)

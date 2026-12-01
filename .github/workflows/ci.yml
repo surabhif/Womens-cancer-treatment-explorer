@@ -46,16 +46,22 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
-      - name: Export script + pipeline unit tests
-        run: python -m pytest tests/test_export_web_results.py -q
-      - name: Validate Colab notebook nbformat
+      - name: Python unit tests (decoder, export, notebook)
+        run: python -m pytest tests/ -q
+      - name: Validate Colab notebook has no stubs
         run: |
           python - <<'PY'
           from pathlib import Path
+          import re
           import nbformat
           path = Path("notebooks/01_cellgemma_precompute.ipynb")
           nb = nbformat.read(path, as_version=4)
           nbformat.validate(nb)
+          text = path.read_text(encoding="utf-8")
           assert len(nb.cells) >= 8, "notebook missing expected cells"
+          assert "NotImplementedError" not in text
+          assert "control_profiles = {}" not in text
+          assert re.search(r"(?<![!=])=\s*['\"]PLACEHOLDER_SMILES['\"]", text) is None
+          assert "AUTO_DISCONNECT" in text
           print("notebook ok:", path, "cells=", len(nb.cells))
           PY

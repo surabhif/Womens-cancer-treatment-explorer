@@ -43,6 +43,11 @@ cell_lines:
       note: "Not present in Tahoe-100M — never claim MCF-7 coverage."
 
 drugs:
+  # Display names used by the web UI. Tahoe `drug` field spellings (and SMILES)
+  # are resolved at runtime from metadata/drug_metadata.parquet via
+  # scripts/cellgemma_pipeline.py::CURATED_DRUG_ALIASES.
+  # Verified 2026-12: Lapatinib -> "Lapatinib ditosylate";
+  # Doxorubicin -> "Doxorubicin (hydrochloride)"; palbociclib/olaparib lowercase.
   core:
     - name: "Fulvestrant"
       include_by_default: true
@@ -66,6 +71,15 @@ drugs:
   not_in_tahoe:
     - name: "Tamoxifen"
       note: "Tamoxifen is not in Tahoe-100M — do not include."
+
+inference:
+  temperature: 0.7
+  max_new_tokens: 2048   # raise to 8192 for full ranked lists
+  n_samples: 1
+  seed: 0
+  dtype: bfloat16
+  add_special_tokens: false
+  eos_extra_token: "<turn|>"
 
 smoke_test:
   - cell_line: "BT-474"
