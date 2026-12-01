@@ -343,6 +343,25 @@ def load_checkpoint_dir(checkpoint_dir: Path) -> list[dict[str, Any]]:
     return conditions
 
 
+def compact_condition_for_web(condition: Mapping[str, Any]) -> dict[str, Any]:
+    """Keep web-facing fields; drop bulky response_text when exporting."""
+    keep = {
+        "cell_line",
+        "drug",
+        "tahoe_drug",
+        "dose_um",
+        "smiles",
+        "top_up",
+        "top_down",
+        "lfc",
+        "status",
+        "elapsed_s",
+        "pearson_delta",
+        "top_gene_overlap",
+    }
+    return {k: condition[k] for k in keep if k in condition}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -379,10 +398,38 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 0
 
+    web_conditions = [compact_condition_for_web(c) for c in conditions]
+    metrics = [
+        {
+            "cell_line": c.get("cell_line"),
+            "drug": c.get("drug"),
+            "dose_um": c.get("dose_um"),
+            "pearson_delta": c.get("pearson_delta"),
+            "top_gene_overlap": c.get("top_gene_overlap"),
+        }
+        for c in conditions
+        if c.get("pearson_delta") is not None or c.get("top_gene_overlap") is not None
+    ]
+    failure_cases = [
+        {
+            "cell_line": m.get("cell_line"),
+            "drug": m.get("drug"),
+            "dose_um": m.get("dose_um"),
+            "pearson_delta": m.get("pearson_delta"),
+            "top_gene_overlap": m.get("top_gene_overlap"),
+            "note": "Low Pearson delta and/or top-gene overlap vs Tahoe ground truth",
+        }
+        for m in metrics
+        if (m.get("pearson_delta") is not None and float(m["pearson_delta"]) < 0.2)
+        or (m.get("top_gene_overlap") is not None and float(m["top_gene_overlap"]) < 0.1)
+    ]
+
     rid = write_completed_bundle(
         args.out_dir,
         run_id=args.run_id,
-        conditions=conditions,
+        conditions=web_conditions,
+        metrics=metrics,
+        failure_cases=failure_cases,
     )
     print(f"Wrote completed bundle ({len(conditions)} conditions) run_id={rid}")
     return 0
