@@ -1,0 +1,72 @@
+{
+  "cell_lines": [
+    {
+      "id": "HEC-1-A",
+      "tissue": "Uterus / endometrial",
+      "approx_cells": 2770000,
+      "in_default_grid": true,
+      "has_tahoe_cells": true
+    },
+    {
+      "id": "AN3 CA",
+      "tissue": "Uterus / endometrial",
+      "approx_cells": 630000,
+      "in_default_grid": false,
+      "has_tahoe_cells": true
+    },
+    {
+      "id": "C-33 A",
+      "tissue": "Cervix",
+      "approx_cells": 1600000,
+      "in_default_grid": true,
+      "has_tahoe_cells": true
+    },
+    {
+      "id": "BT-474",
+      "tissue": "Breast (HER2+/ER+)",
+      "approx_cells": 1320000,
+      "in_default_grid": true,
+      "has_tahoe_cells": true
+    },
+    {
+      "id": "HS-578T",
+      "tissue": "Breast (triple-negative)",
+      "approx_cells": 1770000,
+      "in_default_grid": true,
+      "has_tahoe_cells": true
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "TOV-21G",
+      "tissue": "Ovary",
+      "approx_cells": 0,
+      "has_tahoe_cells": false,
+      "note": "Listed in Tahoe metadata but 0 cells \u2014 no ovarian coverage in this demo."
+    },
+    {
+      "id": "KLE",
+      "tissue": "Uterus",
+      "approx_cells": 0,
+      "has_tahoe_cells": false,
+      "note": "0 cells in Tahoe-100M metadata \u2014 excluded."
+    },
+    {
+      "id": "MCF-7",
+      "tissue": "Breast",
+      "approx_cells": 0,
+      "has_tahoe_cells": false,
+      "note": "Not present in Tahoe-100M \u2014 never claim MCF-7 coverage."
+    }
+  ],
+  "coverage_notes": [
+    "Tahoe-100M has no ovarian line with data (TOV-21G and KLE have 0 cells).",
+    "MCF-7 is not in Tahoe-100M.",
+    "Never claim ovarian coverage or cross-assay generalization."
+  ],
+  "schema_version": "1.0.0",
+  "run_id": "run_scaffold_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T19:55:35.632756+00:00"
+}

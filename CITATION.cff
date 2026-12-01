@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Women's Cancer Virtual Treatment Explorer"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Fadnavis
+    given-names: Surabhi
+version: "0.1.0"
+date-released: "2026-12-01"
+url: "https://surabhif.github.io/Womens-cancer-treatment-explorer/"
+repository-code: "https://github.com/surabhif/Womens-cancer-treatment-explorer"
+license: MIT
+keywords:
+  - CellGemma
+  - Tahoe-100M
+  - women's cancer
+  - perturbation prediction
+  - educational
+  - research demo
+abstract: >-
+  Educational research demo that explores Google DeepMind CellGemma
+  (google/cellgemma-e4b) predictions on curated women's-cancer cell lines
+  from the Tahoe-100M perturbation dataset. Research only — not for clinical
+  use or personal treatment advice.

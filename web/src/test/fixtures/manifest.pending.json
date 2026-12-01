@@ -1,0 +1,20 @@
+{
+  "model_id": "google/cellgemma-e4b",
+  "dataset_id": "tahoebio/Tahoe-100M",
+  "precision": "bfloat16",
+  "target_hardware": "Google Colab Pay-As-You-Go L4 24GB",
+  "files": [
+    "manifest.json",
+    "cell_lines.json",
+    "drugs.json",
+    "predictions.json",
+    "validation.json",
+    "failures.json"
+  ],
+  "awaiting": "notebooks/01_cellgemma_precompute.ipynb Colab L4 BF16 export",
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T00:00:00+00:00"
+}

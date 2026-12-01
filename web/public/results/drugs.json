@@ -1,0 +1,90 @@
+{
+  "drugs": [
+    {
+      "name": "Fulvestrant",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Palbociclib",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Olaparib",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Lapatinib",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Neratinib",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Alpelisib",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Paclitaxel",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Doxorubicin",
+      "in_default_grid": true,
+      "in_tahoe": true
+    },
+    {
+      "name": "Anastrozole",
+      "in_default_grid": false,
+      "in_tahoe": true
+    }
+  ],
+  "not_in_tahoe": [
+    {
+      "name": "Tamoxifen",
+      "in_tahoe": false,
+      "note": "Tamoxifen is not in Tahoe-100M and is excluded from this panel."
+    }
+  ],
+  "doses_um": [
+    0.05,
+    0.5,
+    5.0
+  ],
+  "default_grid": {
+    "cell_lines": [
+      "HEC-1-A",
+      "C-33 A",
+      "BT-474",
+      "HS-578T"
+    ],
+    "drugs": [
+      "Fulvestrant",
+      "Palbociclib",
+      "Olaparib",
+      "Lapatinib",
+      "Neratinib",
+      "Alpelisib",
+      "Paclitaxel",
+      "Doxorubicin"
+    ],
+    "doses_um": [
+      0.05,
+      0.5,
+      5.0
+    ],
+    "n_conditions": 96
+  },
+  "schema_version": "1.0.0",
+  "run_id": "run_scaffold_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T19:55:35.632783+00:00"
+}

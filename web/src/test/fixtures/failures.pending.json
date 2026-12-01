@@ -1,0 +1,9 @@
+{
+  "cases": [],
+  "message": "Failure cases will be listed after ground-truth validation.",
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T00:00:00+00:00"
+}

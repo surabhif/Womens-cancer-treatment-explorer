@@ -1,0 +1,30 @@
+{
+  "metrics": [
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "pearson_delta": 0.62,
+      "top_gene_overlap": 0.4
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.71,
+      "top_gene_overlap": 0.55
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "dose_um": 0.5,
+      "pearson_delta": 0.33,
+      "top_gene_overlap": 0.2
+    }
+  ],
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_ready_0001",
+  "status": "ready",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T00:00:00+00:00"
+}

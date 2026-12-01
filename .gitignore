@@ -1,0 +1,37 @@
+# Root
+.DS_Store
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+.ipynb_checkpoints/
+export/
+artifacts/
+checkpoints/
+*.h5ad
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / web
+web/node_modules/
+web/dist/
+web/.env
+web/.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# Colab / Drive sync caches
+.drive_cache/
+colab_checkpoints/

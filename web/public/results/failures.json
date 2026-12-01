@@ -1,0 +1,9 @@
+{
+  "cases": [],
+  "message": "Failure cases (low correlation / mismatched top genes) will be listed after ground-truth validation against Tahoe-100M.",
+  "schema_version": "1.0.0",
+  "run_id": "run_scaffold_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T19:55:35.632790+00:00"
+}

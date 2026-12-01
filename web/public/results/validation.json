@@ -1,0 +1,9 @@
+{
+  "metrics": [],
+  "message": "No Pearson Delta / top-gene overlap scores yet \u2014 those require a completed Colab BF16 run compared to Tahoe-100M pseudobulk_differential_expression.",
+  "schema_version": "1.0.0",
+  "run_id": "run_scaffold_pending_0001",
+  "status": "pending_precompute",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T19:55:35.632788+00:00"
+}
