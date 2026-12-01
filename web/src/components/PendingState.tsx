@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { DISCLAIMER } from '../lib/constants'
+import { PENDING_AWAITING, PENDING_MESSAGE, PENDING_TITLE } from './pendingCopy'
 
 type Props = {
   title?: string
@@ -8,9 +9,9 @@ type Props = {
 }
 
 export default function PendingState({
-  title = 'Predictions pending',
-  message = 'This view will fill in after the Colab BF16 precompute notebook exports results. Until then, public JSON stays empty on purpose — no invented scores.',
-  awaiting,
+  title = PENDING_TITLE,
+  message = PENDING_MESSAGE,
+  awaiting = PENDING_AWAITING,
 }: Props) {
   return (
     <div className="panel pending-state fade-in" role="status">

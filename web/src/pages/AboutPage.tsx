@@ -34,6 +34,30 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <section className="panel" style={{ marginTop: '1rem' }}>
+        <h2 className="section-title">Upstream licenses</h2>
+        <ul className="plain-list">
+          <li>
+            CellGemma (<code>google/cellgemma-e4b</code>) — Google DeepMind, Apache 2.0
+          </li>
+          <li>
+            Tahoe-100M (<code>tahoebio/Tahoe-100M</code>) — CC0
+          </li>
+          <li>This repository — MIT</li>
+        </ul>
+      </section>
+
+      <section className="panel" style={{ marginTop: '1rem' }}>
+        <h2 className="section-title">Cursor-assisted disclosure</h2>
+        <p>
+          Repository scaffolding (pipeline helpers, React shell, CI, pending JSON schema) was
+          prepared with Cursor Cloud Agent assistance. Colab runs, scientific interpretation,
+          and personal write-ups marked{' '}
+          <code>[TODO: Surabhi to write in her own words]</code> are Surabhi&apos;s
+          responsibility.
+        </p>
+      </section>
+
       <p style={{ marginTop: '1rem' }}>
         <NavLink className="btn secondary" to="/model-card">
           Model card

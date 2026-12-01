@@ -35,13 +35,23 @@ export default function HomePage() {
             Model: <code>{MODEL.id}</code> ({MODEL.precision} on {MODEL.targetHardware})
           </li>
           <li>
-            Dataset: <code>{MODEL.datasetId}</code> — only lines with real Tahoe cell counts
+            Dataset: <code>{MODEL.datasetId}</code> — five women&apos;s-cancer lines with real
+            Tahoe cells: HEC-1-A, AN3 CA, C-33 A, BT-474, HS-578T
           </li>
           <li>Default grid: 4 cell lines × 8 drugs × 3 doses = 96 conditions</li>
           <li>
             Honest pending state until notebooks/01_cellgemma_precompute.ipynb exports JSON
           </li>
         </ul>
+      </section>
+
+      <section className="panel" style={{ marginTop: '1rem' }}>
+        <h2 className="section-title">Coverage honesty</h2>
+        <p>
+          Tahoe-100M has <strong>no ovarian line with data</strong> (TOV-21G and KLE have 0
+          cells). MCF-7 is not in Tahoe-100M. Tamoxifen is not in the drug panel. This demo
+          never claims ovarian coverage or cross-assay generalization.
+        </p>
       </section>
     </div>
   )

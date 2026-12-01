@@ -38,6 +38,34 @@ export default function ModelCardPage() {
         </dl>
       </section>
 
+      <section className="panel" style={{ marginTop: '1rem' }}>
+        <h2 className="section-title">Technical pipeline (facts)</h2>
+        <ol className="plain-list">
+          <li>
+            Stage 1: CellGemma residual <code>+GENE</code>/<code>-GENE</code> shifts with the
+            official prompt order (instruction → drug/SMILES/dose → Source → Mean Global
+            prediction → Target), BF16 on Colab L4.
+          </li>
+          <li>
+            Stage 2: official Tahoe <code>ExpressionDecoder</code> → predicted expression + LFC.
+          </li>
+          <li>
+            Validation: Pearson Delta and top-gene overlap vs Tahoe{' '}
+            <code>pseudobulk_differential_expression</code>.
+          </li>
+        </ol>
+        <p className="muted tiny">
+          Docs:{' '}
+          <a href="https://gemma.ai/models/cellgemma/inference/" target="_blank" rel="noreferrer">
+            inference
+          </a>{' '}
+          ·{' '}
+          <a href="https://gemma.ai/models/cellgemma/model-card/" target="_blank" rel="noreferrer">
+            model card
+          </a>
+        </p>
+      </section>
+
       <section className="panel todo-scaffold" style={{ marginTop: '1rem' }}>
         <h2 className="section-title">Intended use</h2>
         <p className="todo-banner">[TODO: Surabhi to write in her own words]</p>
