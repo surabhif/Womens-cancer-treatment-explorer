@@ -89,6 +89,22 @@ WOMENS_CORE_LINES = ["HEC-1-A", "C-33 A", "BT-474", "HS-578T"]
 WOMENS_OPTIONAL_LINES = ["AN3 CA"]
 VERIFIED_DOSES_UM = (0.05, 0.5, 5.0)
 
+# Verified inclusive Tahoe-100M ``pseudobulk_differential_expression`` shard
+# indices (``train-NNNNN-of-01026.parquet``) for women's-cancer lines.
+# Avoids the slow 50–110 shard discovery loop on Colab L4.
+PSEUDOBULK_SHARD_RANGES: dict[str, tuple[int, int]] = {
+    "HS-578T": (82, 102),
+    "BT-474": (328, 349),
+    "HEC-1-A": (492, 512),
+    "C-33 A": (513, 533),
+    "AN3 CA": (841, 861),
+}
+
+DEFAULT_DRIVE_GROUND_TRUTH = Path(
+    "/content/drive/MyDrive/WomensCancerExplorer/tahoe_ground_truth.parquet"
+)
+PSEUDOBULK_SHARD_PREFIX = "metadata/pseudobulk_differential_expression/train-"
+
 
 @dataclass(frozen=True)
 class DrugCondition:
@@ -955,12 +971,174 @@ def control_vectors_for_decoder(
     return ctrl, baseline
 
 
+def _pseudobulk_shard_name(shard_idx: int, *, n_shards: int = 1026) -> str:
+    width = max(5, len(str(n_shards)))
+    return f"{PSEUDOBULK_SHARD_PREFIX}{shard_idx:0{width}d}-of-{n_shards:0{width}d}.parquet"
+
+
+def hardcoded_pseudobulk_shards_for_cell_line(cell_line: str) -> list[str] | None:
+    """Return verified inclusive shard paths for known women's-cancer lines."""
+    band = PSEUDOBULK_SHARD_RANGES.get(cell_line)
+    if band is None:
+        return None
+    lo, hi = band
+    return [_pseudobulk_shard_name(i) for i in range(lo, hi + 1)]
+
+
+def _resolve_cell_line_column(columns: Sequence[str]) -> str | None:
+    for name in ("cell_line", "Cell_Name_Vevo", "cell_name"):
+        if name in columns:
+            return name
+    return None
+
+
+def _resolve_gene_column(columns: Sequence[str]) -> str | None:
+    for name in ("gene", "gene_name", "gene_symbol"):
+        if name in columns:
+            return name
+    return None
+
+
+def _resolve_dose_column(columns: Sequence[str]) -> str | None:
+    for name in ("dose_um", "concentration"):
+        if name in columns:
+            return name
+    return None
+
+
+def _resolve_treated_count_column(columns: Sequence[str]) -> str | None:
+    for name in ("n_cells_trt", "n_cells_treated", "num_cells_drug"):
+        if name in columns:
+            return name
+    return None
+
+
+def _condition_mask(
+    df: Any,
+    *,
+    cell_line: str,
+    tahoe_drug: str,
+    dose_um: float,
+    display_drug: str | None = None,
+) -> Any:
+    """Boolean mask for one (cell line, drug, dose) — parentheses around dose cmp."""
+    cols = set(df.columns)
+    cell_col = _resolve_cell_line_column(list(cols))
+    dose_col = _resolve_dose_column(list(cols))
+    if cell_col is None or dose_col is None:
+        raise KeyError(
+            "Pseudobulk frame needs a cell-line column "
+            "(cell_line/Cell_Name_Vevo/cell_name) and dose column "
+            "(dose_um/concentration)"
+        )
+
+    drug_parts = []
+    if "tahoe_drug" in cols:
+        drug_parts.append(df["tahoe_drug"] == tahoe_drug)
+    if "display_drug" in cols:
+        drug_parts.append(df["display_drug"] == tahoe_drug)
+        if display_drug is not None:
+            drug_parts.append(df["display_drug"] == display_drug)
+    if "drug" in cols:
+        drug_parts.append(df["drug"] == tahoe_drug)
+        if display_drug is not None:
+            drug_parts.append(df["drug"] == display_drug)
+    if not drug_parts:
+        raise KeyError(
+            "Pseudobulk frame needs a drug column (tahoe_drug/display_drug/drug)"
+        )
+    drug_mask = drug_parts[0]
+    for part in drug_parts[1:]:
+        drug_mask = drug_mask | part
+
+    # Critical: wrap the full abs()<eps comparison — ``&`` binds tighter than ``<``.
+    dose_mask = (df[dose_col].astype(float) - float(dose_um)).abs() < 1e-6
+    return (df[cell_col] == cell_line) & drug_mask & dose_mask
+
+
+def select_best_plate_rows(df: Any) -> Any:
+    """Keep rows from the best plate for a single filtered condition.
+
+    Preference order:
+    1. ``is_best_plate == True`` when that column exists and any True rows remain
+    2. Plate with the largest treated-cell count (``n_cells_trt`` / aliases)
+    3. First plate id (stable fallback) — never average noisy duplicate plates
+    """
+    if df is None or len(df) == 0:
+        return df
+    if "is_best_plate" in df.columns:
+        best = df.loc[df["is_best_plate"].astype(bool)]
+        if len(best):
+            return best
+    if "plate" not in df.columns:
+        return df
+    count_col = _resolve_treated_count_column(list(df.columns))
+    if count_col is not None:
+        plate_scores = (
+            df.groupby("plate", dropna=False)[count_col]
+            .max()
+            .sort_values(ascending=False)
+        )
+        best_plate = plate_scores.index[0]
+    else:
+        best_plate = sorted(df["plate"].unique(), key=lambda p: (str(type(p)), str(p)))[0]
+    return df.loc[df["plate"] == best_plate]
+
+
+def lfc_dict_from_pseudobulk_df(
+    df: Any,
+    *,
+    cell_line: str,
+    tahoe_drug: str,
+    dose_um: float,
+    display_drug: str | None = None,
+    gene_names: Sequence[str] | None = None,
+) -> dict[str, float]:
+    """Filter + best-plate select + gene→LFC map from a pseudobulk DataFrame."""
+    if df is None or len(df) == 0:
+        return {}
+    mask = _condition_mask(
+        df,
+        cell_line=cell_line,
+        tahoe_drug=tahoe_drug,
+        dose_um=dose_um,
+        display_drug=display_drug,
+    )
+    sub = df.loc[mask]
+    if len(sub) == 0:
+        return {}
+    sub = select_best_plate_rows(sub)
+    gene_col = _resolve_gene_column(list(sub.columns))
+    if gene_col is None or "log2FoldChange" not in sub.columns:
+        raise KeyError("Need gene/gene_name and log2FoldChange columns")
+    # One row per gene after best-plate selection; mean is a safety net for dupes.
+    grouped = sub.groupby(sub[gene_col].astype(str).str.upper())["log2FoldChange"].mean()
+    out = {str(g): float(v) for g, v in grouped.items() if v == v}  # drop NaN
+    if gene_names is not None:
+        wanted = {g.upper() for g in gene_names}
+        out = {g: v for g, v in out.items() if g in wanted}
+    return out
+
+
 def discover_pseudobulk_shards_for_cell_line(
     cell_line: str,
     *,
     shard_files: Sequence[str] | None = None,
+    use_hardcoded_ranges: bool = True,
 ) -> list[str]:
-    """Return parquet shard paths that contain ``Cell_Name_Vevo == cell_line``."""
+    """Return parquet shard paths that contain ``Cell_Name_Vevo == cell_line``.
+
+    Known women's-cancer lines use verified inclusive shard ranges. Dynamic Hub
+    discovery remains only as a fallback for unknown lines.
+    """
+    if use_hardcoded_ranges:
+        hardcoded = hardcoded_pseudobulk_shards_for_cell_line(cell_line)
+        if hardcoded is not None:
+            if shard_files is None:
+                return hardcoded
+            wanted = set(hardcoded)
+            return [f for f in shard_files if f in wanted] or hardcoded
+
     from huggingface_hub import hf_hub_download, list_repo_files
     import pandas as pd
 
@@ -968,7 +1146,7 @@ def discover_pseudobulk_shards_for_cell_line(
         shard_files = sorted(
             f
             for f in list_repo_files(TAHOE_DATASET_ID, repo_type="dataset")
-            if f.startswith("metadata/pseudobulk_differential_expression/train-")
+            if f.startswith(PSEUDOBULK_SHARD_PREFIX)
         )
 
     # Coarse sample every 20 shards to locate the cell-line band, then refine.
@@ -1008,34 +1186,63 @@ def load_pseudobulk_lfc(
     *,
     shard_files: Sequence[str] | None = None,
     gene_names: Sequence[str] | None = None,
+    ground_truth_path: Path | str | None = None,
+    display_drug: str | None = None,
 ) -> dict[str, float]:
-    """Load measured log2FoldChange for one condition from Tahoe pseudobulk DE."""
+    """Load measured log2FoldChange for one condition from Tahoe pseudobulk DE.
+
+    Prefers a local/Drive pre-sliced parquet (``tahoe_ground_truth.parquet``)
+    when ``ground_truth_path`` exists — zero Hub shard downloads. Falls back to
+    verified shard ranges / dynamic discovery otherwise.
+
+    Supports both schemas:
+    - Drive pre-slice: ``cell_line``, ``display_drug``/``tahoe_drug``, ``dose_um``,
+      ``gene``, ``log2FoldChange``, ``is_best_plate``, ``n_cells_trt``, ...
+    - Raw Tahoe shards: ``Cell_Name_Vevo``, ``drug``, ``concentration``,
+      ``gene_name``, ``n_cells_trt``, ``plate``, ...
+    """
     import pandas as pd
     from huggingface_hub import hf_hub_download
+
+    gt_path = Path(ground_truth_path) if ground_truth_path is not None else None
+    if gt_path is None and DEFAULT_DRIVE_GROUND_TRUTH.exists():
+        gt_path = DEFAULT_DRIVE_GROUND_TRUTH
+    if gt_path is not None and gt_path.exists():
+        df = pd.read_parquet(gt_path)
+        return lfc_dict_from_pseudobulk_df(
+            df,
+            cell_line=cell_line,
+            tahoe_drug=tahoe_drug,
+            dose_um=dose_um,
+            display_drug=display_drug,
+            gene_names=gene_names,
+        )
 
     shards = shard_files or discover_pseudobulk_shards_for_cell_line(cell_line)
     frames = []
     for f in shards:
-        path = hf_hub_download(TAHOE_DATASET_ID, f, repo_type="dataset")
+        path = f if Path(f).exists() else hf_hub_download(TAHOE_DATASET_ID, f, repo_type="dataset")
         df = pd.read_parquet(path)
-        mask = (
-            (df["Cell_Name_Vevo"] == cell_line)
-            & (df["drug"] == tahoe_drug)
-            & (df["concentration"].astype(float) - float(dose_um)).abs() < 1e-6
+        mask = _condition_mask(
+            df,
+            cell_line=cell_line,
+            tahoe_drug=tahoe_drug,
+            dose_um=dose_um,
+            display_drug=display_drug,
         )
-        sub = df.loc[mask, ["gene_name", "log2FoldChange", "plate"]]
-        if len(sub):
-            frames.append(sub)
+        if mask.any():
+            frames.append(df.loc[mask])
     if not frames:
         return {}
     all_df = pd.concat(frames, ignore_index=True)
-    # Average across plates when multiple exist.
-    grouped = all_df.groupby(all_df["gene_name"].str.upper())["log2FoldChange"].mean()
-    out = {str(g): float(v) for g, v in grouped.items() if v == v}  # drop NaN
-    if gene_names is not None:
-        wanted = {g.upper() for g in gene_names}
-        out = {g: v for g, v in out.items() if g in wanted}
-    return out
+    return lfc_dict_from_pseudobulk_df(
+        all_df,
+        cell_line=cell_line,
+        tahoe_drug=tahoe_drug,
+        dose_um=dose_um,
+        display_drug=display_drug,
+        gene_names=gene_names,
+    )
 
 
 def validate_condition_against_gt(
@@ -1049,11 +1256,17 @@ def validate_condition_against_gt(
     top_down: Sequence[str],
     measured_lfc: Mapping[str, float] | None = None,
     shard_files: Sequence[str] | None = None,
+    ground_truth_path: Path | str | None = None,
     top_k: int = 50,
 ) -> dict[str, Any]:
     if measured_lfc is None:
         measured_lfc = load_pseudobulk_lfc(
-            cell_line, tahoe_drug, dose_um, shard_files=shard_files
+            cell_line,
+            tahoe_drug,
+            dose_um,
+            shard_files=shard_files,
+            ground_truth_path=ground_truth_path,
+            display_drug=drug_display,
         )
     pearson = pearson_delta(predicted_lfc, measured_lfc) if measured_lfc else None
     if measured_lfc:
