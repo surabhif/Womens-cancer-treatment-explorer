@@ -289,7 +289,8 @@
   padding: 1.2rem 1.25rem;
 }
 
-.failure-callout {
+.failure-callout,
+.honesty-callout {
   border: 1px solid var(--line-strong);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);
@@ -298,13 +299,34 @@
   margin: 0 0 1rem;
 }
 
-.failure-kicker {
+.honesty-callout {
+  border-left-color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 10%, var(--panel));
+}
+
+.failure-kicker,
+.honesty-kicker {
   margin: 0 0 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.honesty-kicker {
+  color: var(--muted);
+}
+
+.honesty-inline {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+}
+
+/* Keep µ lowercase when parent labels use text-transform: uppercase */
+.unit-micro {
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .failure-callout p {
@@ -1056,6 +1078,10 @@ th {
 
 .chart-label-sm {
   font-size: 9px;
+}
+
+.chart-subtitle {
+  margin: 0.15rem 0 0.55rem;
 }
 
 .bar-up {

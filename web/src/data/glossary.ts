@@ -20,7 +20,7 @@ export const GLOSSARY: Record<string, string> = {
   'cell line':
     'A population of cultured cells grown in a lab. These are not patient samples.',
   'top-gene overlap':
-    'How many of the strongest predicted up/down genes match the strongest measured genes.',
+    'Jaccard overlap of the top predicted genes with the top measured genes (separately for up and down, then averaged). Jaccard = |intersection| / |union| of the two top-k gene sets.',
   DMSO: 'A solvent control used so drug effects can be compared against untreated cells.',
 }
 

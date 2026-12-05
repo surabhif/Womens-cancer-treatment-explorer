@@ -9,6 +9,8 @@ export interface HeatmapCell {
   row: string
   col: string
   value: number | null
+  /** Included so React keys / tooltips stay unique when multiple doses exist. */
+  doseUm?: number
 }
 
 export interface ScatterPoint {
@@ -26,7 +28,7 @@ export function divergingBarLayout(
   items: DivergingBar[],
   width: number,
   rowHeight: number,
-  padding = { top: 8, right: 16, bottom: 8, left: 96 },
+  padding = { top: 8, right: 48, bottom: 28, left: 108 },
 ) {
   const innerW = Math.max(width - padding.left - padding.right, 1)
   const midX = padding.left + innerW / 2
@@ -41,7 +43,9 @@ export function divergingBarLayout(
     return { ...item, x, y, width: w, height: h, midX }
   })
 
-  return { width, height, midX, padding, bars, scale }
+  const tickValues = [-scale, -scale / 2, 0, scale / 2, scale]
+
+  return { width, height, midX, padding, bars, scale, tickValues }
 }
 
 export function heatmapLayout(

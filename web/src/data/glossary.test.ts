@@ -8,6 +8,7 @@ describe('glossary and family data', () => {
     expect(entries.length).toBeGreaterThan(5)
     expect(GLOSSARY.CellGemma).toMatch(/DeepMind/i)
     expect(GLOSSARY['Tahoe-100M']).toMatch(/dataset/i)
+    expect(GLOSSARY['top-gene overlap']).toMatch(/Jaccard/i)
     const terms = entries.map((e) => e.term)
     expect([...terms].sort((a, b) => a.localeCompare(b))).toEqual(terms)
   })

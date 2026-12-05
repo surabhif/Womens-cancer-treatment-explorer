@@ -4,6 +4,7 @@ type Props = {
   cells: HeatmapCell[]
   cellSize?: number
   title?: string
+  emptyNote?: string
 }
 
 /** Inline SVG heatmap for condition × metric grids. */
@@ -11,16 +12,25 @@ export default function HeatmapChart({
   cells,
   cellSize = 28,
   title = 'Condition heatmap',
+  emptyNote,
 }: Props) {
   if (cells.length === 0) {
     return <p className="muted">No heatmap cells to chart.</p>
   }
 
   const layout = heatmapLayout(cells, cellSize)
+  const allNearZero = cells.every(
+    (c) => c.value == null || Math.abs(c.value) < 1e-9,
+  )
 
   return (
     <figure className="chart-figure">
       <figcaption className="chart-caption">{title}</figcaption>
+      {emptyNote && allNearZero ? (
+        <p className="chart-subtitle muted tiny" role="note">
+          {emptyNote}
+        </p>
+      ) : null}
       <svg
         className="chart-svg"
         viewBox={`0 0 ${layout.width} ${layout.height}`}
@@ -50,21 +60,26 @@ export default function HeatmapChart({
             {row}
           </text>
         ))}
-        {layout.rects.map((r) => (
-          <rect
-            key={`${r.row}-${r.col}`}
-            x={r.x}
-            y={r.y}
-            width={r.size}
-            height={r.size}
-            fill={divergingFill(r.norm)}
-            className="heatmap-cell"
-          >
-            <title>
-              {r.row} × {r.col}: {r.value == null ? 'n/a' : r.value.toFixed(3)}
-            </title>
-          </rect>
-        ))}
+        {layout.rects.map((r) => {
+          const dosePart =
+            typeof r.doseUm === 'number' ? ` · ${r.doseUm} µM` : ''
+          const tip = `${r.row} × ${r.col}${dosePart}: ${
+            r.value == null ? 'n/a' : r.value.toFixed(3)
+          }`
+          return (
+            <rect
+              key={`${r.row}-${r.col}-${r.doseUm ?? 'na'}`}
+              x={r.x}
+              y={r.y}
+              width={r.size}
+              height={r.size}
+              fill={divergingFill(r.norm)}
+              className="heatmap-cell"
+            >
+              <title>{tip}</title>
+            </rect>
+          )
+        })}
       </svg>
     </figure>
   )

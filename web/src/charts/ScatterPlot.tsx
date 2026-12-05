@@ -67,7 +67,7 @@ export default function ScatterPlot({
         {layout.mapped.map((p, i) => (
           <circle key={p.label ?? i} cx={p.cx} cy={p.cy} r={4} className="scatter-point">
             <title>
-              {p.label ?? `point ${i + 1}`}: ({p.x.toFixed(3)}, {p.y.toFixed(3)})
+              {`${p.label ?? `point ${i + 1}`}: (${p.x.toFixed(3)}, ${p.y.toFixed(3)})`}
             </title>
           </circle>
         ))}

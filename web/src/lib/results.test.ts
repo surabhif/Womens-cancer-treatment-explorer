@@ -4,12 +4,16 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
   bundleFromParts,
+  conditionKey,
+  filterMetricsByDose,
   findCondition,
   findFailureCase,
   findIndexEntry,
+  plainLanguageNote,
   predictionRelativePath,
   resultsArePending,
   slugifyToken,
+  summarizeValidation,
   topGenesForChart,
   type CellLinesFile,
   type DrugsFile,
@@ -18,6 +22,7 @@ import {
   type PredictionsFile,
   type PredictionsIndexFile,
   type ValidationFile,
+  type ValidationMetric,
 } from './results'
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), '../test/fixtures')
@@ -86,5 +91,51 @@ describe('results helpers', () => {
     expect(hit?.note).toMatch(/honest failure/i)
     expect(typeof hit?.pearson_delta).toBe('number')
     expect(findFailureCase(failures.cases, 'BT-474', 'Fulvestrant', 0.5)).toBeUndefined()
+  })
+
+  it('computes validation summary only from provided metrics', () => {
+    const metrics: ValidationMetric[] = [
+      { pearson_delta: 0.01, top_gene_overlap: 0 },
+      { pearson_delta: 0.05, top_gene_overlap: 0 },
+      { pearson_delta: 0.09, top_gene_overlap: 0.01 },
+    ]
+    const failures = [{ pearson_delta: 0.01 }]
+    const summary = summarizeValidation(metrics, failures)
+    expect(summary.nMetrics).toBe(3)
+    expect(summary.pearsonMin).toBe(0.01)
+    expect(summary.pearsonMedian).toBe(0.05)
+    expect(summary.pearsonMax).toBe(0.09)
+    expect(summary.overlapZeroCount).toBe(2)
+    expect(summary.flaggedCount).toBe(1)
+    expect(summary.bottomShareLabel).toContain('lowest 1 of 3')
+    expect(summary.bottomShareLabel).toContain('max(5, len//10)')
+  })
+
+  it('filters metrics by dose and builds unique condition keys including dose', () => {
+    const metrics: ValidationMetric[] = [
+      { cell_line: 'BT-474', drug: 'Fulvestrant', dose_um: 0.05, pearson_delta: 0.1 },
+      { cell_line: 'BT-474', drug: 'Fulvestrant', dose_um: 0.5, pearson_delta: 0.2 },
+      { cell_line: 'BT-474', drug: 'Fulvestrant', dose_um: 5.0, pearson_delta: 0.3 },
+      { cell_line: 'HS-578T', drug: 'Olaparib', dose_um: 0.5, pearson_delta: 0.05 },
+    ]
+    const atHalf = filterMetricsByDose(metrics, 0.5)
+    expect(atHalf).toHaveLength(2)
+    expect(atHalf.every((m) => m.dose_um === 0.5)).toBe(true)
+
+    const keys = metrics.map((m) =>
+      conditionKey(String(m.cell_line), String(m.drug), m.dose_um),
+    )
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys[0]).toBe('BT-474__Fulvestrant__0.05')
+    expect(keys[1]).toBe('BT-474__Fulvestrant__0.5')
+  })
+
+  it('rewrites raw pseudobulk note strings into plain language', () => {
+    expect(
+      plainLanguageNote(
+        'Low correlation vs Tahoe pseudobulk_differential_expression — honest failure case',
+      ),
+    ).toMatch(/averaged single-cell measurements/i)
+    expect(plainLanguageNote(null)).toBeUndefined()
   })
 })
