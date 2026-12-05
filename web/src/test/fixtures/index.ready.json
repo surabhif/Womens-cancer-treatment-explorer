@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_ready_0001",
+  "status": "ready",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "source_generated_at": "2026-12-01T00:00:00+00:00",
+  "n_conditions": 6,
+  "n_files": 2,
+  "files": [
+    {
+      "path": "predictions/BT_474__Fulvestrant.json",
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "doses": [0.5],
+      "bytes": 512
+    },
+    {
+      "path": "predictions/BT_474__Lapatinib.json",
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "doses": [0.5],
+      "bytes": 256
+    }
+  ],
+  "generated_at": "2026-12-01T00:00:00+00:00"
+}

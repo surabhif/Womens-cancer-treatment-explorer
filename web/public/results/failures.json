@@ -1,9 +1,81 @@
 {
-  "cases": [],
-  "message": "Failure cases (low correlation / mismatched top genes) will be listed after ground-truth validation against Tahoe-100M.",
+  "cases": [
+    {
+      "cell_line": "HS-578T",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.000794708489415075,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.0010838599857154938,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.0026371199533977182,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.004501714956211241,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "pearson_delta": 0.011043205599527473,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Fulvestrant",
+      "dose_um": 5.0,
+      "pearson_delta": 0.015822353236649853,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Olaparib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.016483668444639117,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Alpelisib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.01667840154689688,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.023421997237141678,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression \u2014 honest failure case"
+    }
+  ],
   "schema_version": "1.0.0",
-  "run_id": "run_scaffold_pending_0001",
-  "status": "pending_precompute",
+  "run_id": "run_20261205T043411Z_deff3d09",
+  "status": "ready",
   "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
-  "generated_at": "2026-12-01T19:55:35.632790+00:00"
+  "generated_at": "2026-12-05T04:34:15.266785+00:00"
 }

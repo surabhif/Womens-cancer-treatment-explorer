@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "cell_line": "BT-474",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.0026371199533977182,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression — honest failure case"
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Fulvestrant",
+      "dose_um": 5.0,
+      "pearson_delta": 0.015822353236649853,
+      "top_gene_overlap": 0.0,
+      "note": "Low correlation vs Tahoe pseudobulk_differential_expression — honest failure case"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_ready_0001",
+  "status": "ready",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "generated_at": "2026-12-01T00:00:00+00:00"
+}
