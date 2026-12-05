@@ -10,7 +10,7 @@ const fixtures = join(dirname(fileURLToPath(import.meta.url)), '../test/fixtures
 describe('charts wired to ready schema fixtures', () => {
   it('builds diverging bars from ready predictions', () => {
     const predictions = JSON.parse(
-      readFileSync(join(fixtures, 'predictions.ready.json'), 'utf8'),
+      readFileSync(join(fixtures, 'predictions/BT_474__Fulvestrant.json'), 'utf8'),
     ) as PredictionsFile
     const cond = findCondition(predictions.conditions, 'BT-474', 'Fulvestrant', 0.5)
     expect(cond).toBeTruthy()

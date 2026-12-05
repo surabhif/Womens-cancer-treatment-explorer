@@ -31,21 +31,21 @@ scripts/cellgemma_decoder.py     # official ExpressionDecoder + Stage-2 helpers
 scripts/cellgemma_pipeline.py    # prompts, Tahoe DMSO/SMILES, checkpoints, GT
 scripts/export_web_results.py    # pending/ready JSON exporter (unit-tested)
 web/                             # React 19 + Vite 8 + GitHub Pages app
-web/public/results/              # schema-stamped JSON (pending until Colab run)
+web/public/results/              # schema-stamped JSON + split predictions/
 docs/WALKTHROUGH_FOR_SURABHI.md  # plain-language walkthrough
 ```
 
 ---
 
-## Honest results status
+## Results status (ready)
 
-Until the Colab BF16 notebook finishes and exports, `web/public/results/*.json` uses:
+`web/public/results/` holds the Colab BF16 export for run `run_20261205T043411Z_deff3d09`:
 
-- `status: "pending_precompute"`
-- Real Tahoe cell-line / drug metadata
-- **Empty** `predictions.conditions`, `validation.metrics`, and `failures.cases`
+- `manifest.json`, `cell_lines.json`, `drugs.json`, `validation.json`, `failures.json`, and `index.json` (metadata; byte-identical to the Colab export for the stamped files)
+- `predictions/<cell_line_slug>__<drug_slug>.json` — **32** per-combo files (4 lines × 8 drugs), each with 3 doses and the full `lfc` gene map (~1.6 MB each)
+- No combined `predictions.json` (that ~69 MB blob is intentionally not committed)
 
-No fabricated gene shifts or Pearson scores ship in `public/`.
+The web app loads the metadata bundle first, then **lazy-loads only the selected** cell-line × drug predictions file. Catalog-only entries (`AN3 CA`, `Anastrozole` with `in_default_grid: false`) stay metadata-only. Nine entries in `failures.json` are honest low-correlation cases (not missing runs).
 
 ---
 
@@ -69,7 +69,7 @@ Default lean grid: **4 core lines × 8 drugs × 3 doses (0.05 / 0.5 / 5.0 µM) =
 6. Loads `google/cellgemma-e4b` in BF16 and the official Tahoe `ExpressionDecoder`.
 7. Runs the **2-condition smoke test**, prints tokens / top genes / elapsed time, and estimates full-grid spend.
 8. Runs the lean 96-condition grid with **per-condition Drive checkpoints** (resume-safe; toggle `RUN_FULL_GRID`).
-9. Validates against Tahoe `pseudobulk_differential_expression`, exports the 6 web JSON files with `status: "ready"`, and zips them to Drive (`web_results_bundle.zip`).
+9. Validates against Tahoe `pseudobulk_differential_expression`, exports web JSON with `status: "ready"` (split predictions layout for the site), and zips them to Drive.
 10. Final cell calls `runtime.unassign()` when `AUTO_DISCONNECT = True`.
 
 Official CellGemma docs: [inference](https://gemma.ai/models/cellgemma/inference/) · [model card](https://gemma.ai/models/cellgemma/model-card/)

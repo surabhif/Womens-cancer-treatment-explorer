@@ -1,4 +1,6 @@
 {
+  "cell_line": "BT-474",
+  "drug": "Fulvestrant",
   "conditions": [
     {
       "cell_line": "BT-474",
@@ -22,16 +24,9 @@
         "CCNB1": -0.85,
         "TOP2A": -0.6
       },
-      "status": "ok"
-    },
-    {
-      "cell_line": "BT-474",
-      "drug": "Lapatinib",
-      "dose_um": 0.5,
-      "top_up": [{ "gene": "DDIT3", "score": 0.8 }],
-      "top_down": [{ "gene": "ERBB2", "score": -1.4 }],
-      "lfc": { "DDIT3": 0.8, "ERBB2": -1.4 },
-      "status": "ok"
+      "status": "ok",
+      "pearson_delta": 0.054,
+      "top_gene_overlap": 0.01
     }
   ],
   "schema_version": "1.0.0",

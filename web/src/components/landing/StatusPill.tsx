@@ -1,5 +1,5 @@
 import { useResults } from '../../hooks/useResults'
-import { resultsArePending } from '../../lib/results'
+import { conditionCount, resultsArePending } from '../../lib/results'
 
 /**
  * Live status chip driven by public/results/manifest.json.
@@ -37,7 +37,7 @@ export default function StatusPill() {
 
   return (
     <span className="status-pill is-ready" role="status">
-      Status: <code>{status}</code> · {state.bundle.predictions.conditions.length} runs loaded
+      Status: <code>{status}</code> · {conditionCount(state.bundle)} conditions indexed
     </span>
   )
 }

@@ -289,6 +289,36 @@
   padding: 1.2rem 1.25rem;
 }
 
+.failure-callout {
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  padding: 0.85rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.failure-kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.failure-callout p {
+  margin: 0 0 0.4rem;
+}
+
+.failure-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.condition-meta {
+  margin: 0 0 1rem;
+}
+
 .page-intro {
   margin-bottom: 1.35rem;
   padding-bottom: 1rem;

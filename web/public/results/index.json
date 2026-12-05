@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_20261205T043411Z_deff3d09",
+  "status": "ready",
+  "disclaimer": "Research demo on cell lines, not for clinical use or personal treatment advice.",
+  "source_generated_at": "2026-12-05T04:34:13.522903+00:00",
+  "n_conditions": 96,
+  "n_files": 32,
+  "files": [
+    {
+      "path": "predictions/BT_474__Alpelisib.json",
+      "cell_line": "BT-474",
+      "drug": "Alpelisib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1642076
+    },
+    {
+      "path": "predictions/BT_474__Doxorubicin.json",
+      "cell_line": "BT-474",
+      "drug": "Doxorubicin",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1641932
+    },
+    {
+      "path": "predictions/BT_474__Fulvestrant.json",
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1642219
+    },
+    {
+      "path": "predictions/BT_474__Lapatinib.json",
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1641853
+    },
+    {
+      "path": "predictions/BT_474__Neratinib.json",
+      "cell_line": "BT-474",
+      "drug": "Neratinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1641549
+    },
+    {
+      "path": "predictions/BT_474__Olaparib.json",
+      "cell_line": "BT-474",
+      "drug": "Olaparib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1639992
+    },
+    {
+      "path": "predictions/BT_474__Paclitaxel.json",
+      "cell_line": "BT-474",
+      "drug": "Paclitaxel",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1641027
+    },
+    {
+      "path": "predictions/BT_474__Palbociclib.json",
+      "cell_line": "BT-474",
+      "drug": "Palbociclib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1641765
+    },
+    {
+      "path": "predictions/C_33_A__Alpelisib.json",
+      "cell_line": "C-33 A",
+      "drug": "Alpelisib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1593850
+    },
+    {
+      "path": "predictions/C_33_A__Doxorubicin.json",
+      "cell_line": "C-33 A",
+      "drug": "Doxorubicin",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1593570
+    },
+    {
+      "path": "predictions/C_33_A__Fulvestrant.json",
+      "cell_line": "C-33 A",
+      "drug": "Fulvestrant",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1593780
+    },
+    {
+      "path": "predictions/C_33_A__Lapatinib.json",
+      "cell_line": "C-33 A",
+      "drug": "Lapatinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1593837
+    },
+    {
+      "path": "predictions/C_33_A__Neratinib.json",
+      "cell_line": "C-33 A",
+      "drug": "Neratinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1593326
+    },
+    {
+      "path": "predictions/C_33_A__Olaparib.json",
+      "cell_line": "C-33 A",
+      "drug": "Olaparib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1593012
+    },
+    {
+      "path": "predictions/C_33_A__Paclitaxel.json",
+      "cell_line": "C-33 A",
+      "drug": "Paclitaxel",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1592637
+    },
+    {
+      "path": "predictions/C_33_A__Palbociclib.json",
+      "cell_line": "C-33 A",
+      "drug": "Palbociclib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1593456
+    },
+    {
+      "path": "predictions/HEC_1_A__Alpelisib.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Alpelisib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1645088
+    },
+    {
+      "path": "predictions/HEC_1_A__Doxorubicin.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Doxorubicin",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1644766
+    },
+    {
+      "path": "predictions/HEC_1_A__Fulvestrant.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Fulvestrant",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1645095
+    },
+    {
+      "path": "predictions/HEC_1_A__Lapatinib.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Lapatinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1645217
+    },
+    {
+      "path": "predictions/HEC_1_A__Neratinib.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Neratinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1644779
+    },
+    {
+      "path": "predictions/HEC_1_A__Olaparib.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Olaparib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1643972
+    },
+    {
+      "path": "predictions/HEC_1_A__Paclitaxel.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Paclitaxel",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1644357
+    },
+    {
+      "path": "predictions/HEC_1_A__Palbociclib.json",
+      "cell_line": "HEC-1-A",
+      "drug": "Palbociclib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1644166
+    },
+    {
+      "path": "predictions/HS_578T__Alpelisib.json",
+      "cell_line": "HS-578T",
+      "drug": "Alpelisib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1624783
+    },
+    {
+      "path": "predictions/HS_578T__Doxorubicin.json",
+      "cell_line": "HS-578T",
+      "drug": "Doxorubicin",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1625125
+    },
+    {
+      "path": "predictions/HS_578T__Fulvestrant.json",
+      "cell_line": "HS-578T",
+      "drug": "Fulvestrant",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1624905
+    },
+    {
+      "path": "predictions/HS_578T__Lapatinib.json",
+      "cell_line": "HS-578T",
+      "drug": "Lapatinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1625190
+    },
+    {
+      "path": "predictions/HS_578T__Neratinib.json",
+      "cell_line": "HS-578T",
+      "drug": "Neratinib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1624633
+    },
+    {
+      "path": "predictions/HS_578T__Olaparib.json",
+      "cell_line": "HS-578T",
+      "drug": "Olaparib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1624473
+    },
+    {
+      "path": "predictions/HS_578T__Paclitaxel.json",
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1623823
+    },
+    {
+      "path": "predictions/HS_578T__Palbociclib.json",
+      "cell_line": "HS-578T",
+      "drug": "Palbociclib",
+      "doses": [
+        0.05,
+        0.5,
+        5.0
+      ],
+      "bytes": 1624628
+    }
+  ]
+}

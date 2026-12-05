@@ -2,8 +2,14 @@ import { useMemo, useState } from 'react'
 import DivergingBarChart from '../charts/DivergingBarChart'
 import GlossaryTip from '../components/GlossaryTip'
 import PendingState from '../components/PendingState'
+import { usePredictionCombo } from '../hooks/usePredictionCombo'
 import { useResults } from '../hooks/useResults'
-import { findCondition, resultsArePending, topGenesForChart } from '../lib/results'
+import {
+  findCondition,
+  findFailureCase,
+  resultsArePending,
+  topGenesForChart,
+} from '../lib/results'
 
 export default function ExplorerPage() {
   const state = useResults()
@@ -11,16 +17,28 @@ export default function ExplorerPage() {
   const [drug, setDrug] = useState('Fulvestrant')
   const [dose, setDose] = useState(0.5)
 
+  const pending = state.status === 'ready' ? resultsArePending(state.bundle) : true
+  const combo = usePredictionCombo(
+    cellLine,
+    drug,
+    state.status === 'ready' ? state.bundle.index : undefined,
+    state.status === 'ready' && !pending,
+  )
+
   const condition = useMemo(() => {
+    if (combo.status !== 'ready') return undefined
+    return findCondition(combo.file.conditions, cellLine, drug, dose)
+  }, [combo, cellLine, drug, dose])
+
+  const failure = useMemo(() => {
     if (state.status !== 'ready') return undefined
-    return findCondition(state.bundle.predictions.conditions, cellLine, drug, dose)
+    return findFailureCase(state.bundle.failures.cases, cellLine, drug, dose)
   }, [state, cellLine, drug, dose])
 
   if (state.status === 'loading') return <p className="muted">Loading results…</p>
   if (state.status === 'error') return <p className="error-text">{state.error}</p>
 
   const { bundle } = state
-  const pending = resultsArePending(bundle)
   const lines = bundle.cellLines.cell_lines.filter((c) => c.in_default_grid !== false)
   const drugs = bundle.drugs.drugs.filter((d) => d.in_default_grid !== false)
   const doses = bundle.drugs.doses_um ?? [0.05, 0.5, 5.0]
@@ -32,7 +50,7 @@ export default function ExplorerPage() {
         <p>
           Pick a <GlossaryTip term="cell line">cell line</GlossaryTip>, drug, and{' '}
           <GlossaryTip term="dose">dose</GlossaryTip> to inspect predicted up/down genes
-          (log fold change).
+          (log fold change). Only the selected cell-line × drug file is downloaded.
         </p>
       </header>
 
@@ -73,16 +91,73 @@ export default function ExplorerPage() {
         <PendingState
           title="Explorer waiting on precompute"
           message={
-            bundle.predictions.message ??
-            'No conditions exported yet. Public predictions.json stays empty until Colab finishes.'
+            bundle.index.message ??
+            'No conditions exported yet. Public prediction combo files stay empty until Colab finishes.'
           }
           awaiting={bundle.manifest.awaiting}
         />
+      ) : combo.status === 'loading' ? (
+        <p className="muted" style={{ marginTop: '1rem' }}>
+          Loading {cellLine} · {drug} predictions…
+        </p>
+      ) : combo.status === 'error' ? (
+        <p className="error-text" style={{ marginTop: '1rem' }}>
+          {combo.error}
+        </p>
       ) : condition ? (
         <div className="panel" style={{ marginTop: '1rem' }}>
           <h2 className="section-title">
             {condition.cell_line} · {condition.drug} · {condition.dose_um} µM
           </h2>
+
+          {failure ? (
+            <div className="failure-callout" role="status">
+              <p className="failure-kicker">Known limitation</p>
+              <p>
+                This condition is one of nine honest low-correlation failure cases vs Tahoe
+                ground truth
+                {typeof failure.pearson_delta === 'number'
+                  ? ` (Pearson Δ ${failure.pearson_delta.toFixed(4)}`
+                  : ''}
+                {typeof failure.pearson_delta === 'number' &&
+                typeof failure.top_gene_overlap === 'number'
+                  ? `, top-gene overlap ${failure.top_gene_overlap.toFixed(3)})`
+                  : typeof failure.pearson_delta === 'number'
+                    ? ')'
+                    : ''}
+                . Predictions still display so the limitation is visible — not a missing run.
+              </p>
+              {failure.note ? <p className="muted tiny">{failure.note}</p> : null}
+            </div>
+          ) : null}
+
+          <dl className="meta-list condition-meta">
+            {typeof condition.pearson_delta === 'number' ? (
+              <div>
+                <dt>Pearson Δ</dt>
+                <dd>
+                  <code>{condition.pearson_delta.toFixed(4)}</code>
+                </dd>
+              </div>
+            ) : null}
+            {typeof condition.top_gene_overlap === 'number' ? (
+              <div>
+                <dt>Top-gene overlap</dt>
+                <dd>
+                  <code>{condition.top_gene_overlap.toFixed(3)}</code>
+                </dd>
+              </div>
+            ) : null}
+            {condition.status ? (
+              <div>
+                <dt>Decode status</dt>
+                <dd>
+                  <code>{condition.status}</code>
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+
           <DivergingBarChart
             items={topGenesForChart(condition).map((g) => ({
               label: g.gene,
