@@ -2,12 +2,16 @@ import { useMemo, useState } from 'react'
 import DivergingBarChart from '../charts/DivergingBarChart'
 import GlossaryTip from '../components/GlossaryTip'
 import PendingState from '../components/PendingState'
+import ValidationHonestyNote from '../components/ValidationHonestyNote'
 import { usePredictionCombo } from '../hooks/usePredictionCombo'
 import { useResults } from '../hooks/useResults'
 import {
   findCondition,
   findFailureCase,
+  formatPearson,
+  plainLanguageNote,
   resultsArePending,
+  summarizeValidation,
   topGenesForChart,
 } from '../lib/results'
 
@@ -34,6 +38,14 @@ export default function ExplorerPage() {
     if (state.status !== 'ready') return undefined
     return findFailureCase(state.bundle.failures.cases, cellLine, drug, dose)
   }, [state, cellLine, drug, dose])
+
+  const summary = useMemo(() => {
+    if (state.status !== 'ready') return null
+    return summarizeValidation(
+      state.bundle.validation.metrics,
+      state.bundle.failures.cases,
+    )
+  }, [state])
 
   if (state.status === 'loading') return <p className="muted">Loading results…</p>
   if (state.status === 'error') return <p className="error-text">{state.error}</p>
@@ -76,7 +88,7 @@ export default function ExplorerPage() {
           </select>
         </label>
         <label>
-          Dose (µM)
+          Dose (<span className="unit-micro">µM</span>)
           <select value={dose} onChange={(e) => setDose(Number(e.target.value))}>
             {doses.map((d) => (
               <option key={d} value={d}>
@@ -107,17 +119,20 @@ export default function ExplorerPage() {
       ) : condition ? (
         <div className="panel" style={{ marginTop: '1rem' }}>
           <h2 className="section-title">
-            {condition.cell_line} · {condition.drug} · {condition.dose_um} µM
+            {condition.cell_line} · {condition.drug} · {condition.dose_um}{' '}
+            <span className="unit-micro">µM</span>
           </h2>
 
-          {failure ? (
+          {summary ? <ValidationHonestyNote summary={summary} /> : null}
+
+          {failure && summary ? (
             <div className="failure-callout" role="status">
-              <p className="failure-kicker">Known limitation</p>
+              <p className="failure-kicker">Lowest-scoring highlight</p>
               <p>
-                This condition is one of nine honest low-correlation failure cases vs Tahoe
-                ground truth
+                This condition is among the {summary.bottomShareLabel} by Pearson Δ vs Tahoe
+                measured data
                 {typeof failure.pearson_delta === 'number'
-                  ? ` (Pearson Δ ${failure.pearson_delta.toFixed(4)}`
+                  ? ` (Pearson Δ ${formatPearson(failure.pearson_delta)}`
                   : ''}
                 {typeof failure.pearson_delta === 'number' &&
                 typeof failure.top_gene_overlap === 'number'
@@ -125,9 +140,11 @@ export default function ExplorerPage() {
                   : typeof failure.pearson_delta === 'number'
                     ? ')'
                     : ''}
-                . Predictions still display so the limitation is visible — not a missing run.
+                . Predictions still display so the low score is visible — not a missing run.
               </p>
-              {failure.note ? <p className="muted tiny">{failure.note}</p> : null}
+              {plainLanguageNote(failure.note) ? (
+                <p className="muted tiny">{plainLanguageNote(failure.note)}</p>
+              ) : null}
             </div>
           ) : null}
 
@@ -136,7 +153,7 @@ export default function ExplorerPage() {
               <div>
                 <dt>Pearson Δ</dt>
                 <dd>
-                  <code>{condition.pearson_delta.toFixed(4)}</code>
+                  <code>{formatPearson(condition.pearson_delta)}</code>
                 </dd>
               </div>
             ) : null}
@@ -163,6 +180,8 @@ export default function ExplorerPage() {
               label: g.gene,
               value: g.score,
             }))}
+            title="Gene response (log fold change)"
+            subtitle="Shows the 6 largest up and 6 largest down genes by signed log fold change. Axis values are the numeric LFC scores from the prediction file."
           />
         </div>
       ) : (

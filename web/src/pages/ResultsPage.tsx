@@ -1,7 +1,14 @@
 import PendingState from '../components/PendingState'
 import GlossaryTip from '../components/GlossaryTip'
+import ValidationHonestyNote from '../components/ValidationHonestyNote'
 import { useResults } from '../hooks/useResults'
-import { conditionCount, resultsArePending } from '../lib/results'
+import {
+  conditionCount,
+  formatPearson,
+  plainLanguageNote,
+  resultsArePending,
+  summarizeValidation,
+} from '../lib/results'
 
 export default function ResultsPage() {
   const state = useResults()
@@ -12,6 +19,7 @@ export default function ResultsPage() {
   const { bundle } = state
   const pending = resultsArePending(bundle)
   const nConditions = conditionCount(bundle)
+  const summary = summarizeValidation(bundle.validation.metrics, bundle.failures.cases)
 
   return (
     <div className="fade-in">
@@ -19,8 +27,8 @@ export default function ResultsPage() {
         <h1>Results</h1>
         <p>
           Manifest, coverage, and validation against{' '}
-          <GlossaryTip term="Tahoe-100M">Tahoe-100M</GlossaryTip> ground truth — including
-          honest failure cases.
+          <GlossaryTip term="Tahoe-100M">Tahoe-100M</GlossaryTip> measured data — including
+          the lowest-scoring conditions from this export.
         </p>
       </header>
 
@@ -113,12 +121,45 @@ export default function ResultsPage() {
       ) : (
         <>
           <div className="panel" style={{ marginTop: '1rem' }}>
-            <h2 className="section-title">Known limitations (failure cases)</h2>
+            <h2 className="section-title">All-conditions score summary</h2>
+            <ValidationHonestyNote summary={summary} />
+            <dl className="meta-list" style={{ marginTop: '0.75rem' }}>
+              <div>
+                <dt>Conditions scored</dt>
+                <dd>
+                  <code>{summary.nMetrics}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>Pearson Δ min / median / max</dt>
+                <dd>
+                  <code>
+                    {formatPearson(summary.pearsonMin)} / {formatPearson(summary.pearsonMedian)}{' '}
+                    / {formatPearson(summary.pearsonMax)}
+                  </code>
+                </dd>
+              </div>
+              <div>
+                <dt>Top-gene overlap = 0</dt>
+                <dd>
+                  <code>
+                    {summary.overlapZeroCount} of {summary.nMetrics}
+                  </code>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="panel" style={{ marginTop: '1rem' }}>
+            <h2 className="section-title">
+              Lowest {summary.flaggedCount} of {summary.nMetrics} (bottom ~10%)
+            </h2>
             <p className="muted">
-              These {bundle.failures.cases.length} conditions completed decode with{' '}
-              <code>status: ok</code> but show low correlation vs Tahoe{' '}
-              <code>pseudobulk_differential_expression</code>. They are documented limitations,
-              not missing runs.
+              These {summary.flaggedCount} conditions completed decode with{' '}
+              <code>status: ok</code> but are the {summary.bottomShareLabel} by Pearson Δ
+              compared with Tahoe averaged single-cell measurements (pseudobulk differential
+              expression). They are highlighted for honesty, not because the other conditions
+              “passed” — agreement is low across the full set above.
             </p>
             <div className="table-wrap">
               <table>
@@ -138,17 +179,13 @@ export default function ResultsPage() {
                       <td>{c.cell_line ?? '—'}</td>
                       <td>{c.drug ?? '—'}</td>
                       <td>{c.dose_um ?? '—'}</td>
-                      <td>
-                        {typeof c.pearson_delta === 'number'
-                          ? c.pearson_delta.toFixed(4)
-                          : '—'}
-                      </td>
+                      <td>{formatPearson(c.pearson_delta)}</td>
                       <td>
                         {typeof c.top_gene_overlap === 'number'
                           ? c.top_gene_overlap.toFixed(3)
                           : '—'}
                       </td>
-                      <td>{c.note ?? '—'}</td>
+                      <td>{plainLanguageNote(c.note) ?? '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -157,7 +194,7 @@ export default function ResultsPage() {
           </div>
 
           <div className="panel" style={{ marginTop: '1rem' }}>
-            <h2 className="section-title">Validation metrics</h2>
+            <h2 className="section-title">Validation metrics (all {summary.nMetrics})</h2>
             <div className="table-wrap">
               <table>
                 <thead>

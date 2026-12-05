@@ -15,7 +15,7 @@ describe('HomePage landing story', () => {
     const html = renderHome()
     expect(html).toContain('Women&#x27;s Cancer Virtual Treatment Explorer')
     expect(html).toContain('Explore the 96 Combinations')
-    expect(html).toContain('See the AI&#x27;s Report Card')
+    expect(html).toContain('See validation scores')
     expect(html).toContain('href="/explorer"')
     expect(html).toContain('href="/results"')
     expect(html).toMatch(/lab-grown women/i)
@@ -27,7 +27,7 @@ describe('HomePage landing story', () => {
     const html = renderHome()
     expect(html).toContain('Inside every cell: ~20,000 gene dimmer switches')
     expect(html).toContain('How scientists test a medicine (Dish A vs. Dish B)')
-    expect(html).toContain('How CellGemma AI helps — and why we grade it')
+    expect(html).toContain('How CellGemma AI helps — and why we score it')
     expect(html).toContain('What&#x27;s inside the 96 combinations')
     expect(html).toContain('What you can click &amp; explore')
     expect(html).toContain('Why a lab dish is not a real patient')
@@ -83,13 +83,21 @@ describe('HomePage landing story', () => {
     expect(html).toContain('Glossary &amp; Model Card')
   })
 
-  it('states the grading punchline and cell-line ≠ patient disclaimer', () => {
+  it('states the scoring punchline and cell-line ≠ patient disclaimer', () => {
     const html = renderHome()
     expect(html).toMatch(/real lab answer key/i)
-    expect(html).toMatch(/AI taking the test/i)
-    expect(html).toMatch(/grades the report card/i)
+    expect(html).toMatch(/AI making predictions/i)
+    expect(html).toMatch(/validation scores/i)
     expect(html).toMatch(/never medical advice/i)
     expect(html).toMatch(/science learning demo/i)
+    expect(html).not.toMatch(/Lab Tests/)
+    expect(html).toMatch(/96.*Predictions|Predictions/i)
+  })
+
+  it('describes Compare as heatmap/scatter, not side-by-side combos', () => {
+    const html = renderHome()
+    expect(html).toMatch(/heatmap/i)
+    expect(html).not.toMatch(/side by side/i)
   })
 
   it('shows a live status pill (loading until manifest fetch in the browser)', () => {

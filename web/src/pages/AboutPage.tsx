@@ -4,6 +4,12 @@ import { CITATION, SITE } from '../lib/constants'
 export default function AboutPage() {
   const apa = `${CITATION.author} (${CITATION.year}). ${CITATION.title} (Version ${CITATION.version}) [Computer software]. ${CITATION.url}`
 
+  const cellgemmaCite =
+    'CellGemma (google/cellgemma-e4b), Google DeepMind. Apache License 2.0. Model card: https://gemma.ai/models/cellgemma/model-card/'
+
+  const tahoeCite =
+    'Zhang, J., et al. (2025). Tahoe-100M: A Giga-Scale Single-Cell Perturbation Atlas for Context-Dependent Gene Function and Cellular Modeling. bioRxiv. Dataset: https://huggingface.co/datasets/tahoebio/Tahoe-100M (CC0).'
+
   return (
     <div className="fade-in">
       <header className="page-intro">
@@ -26,8 +32,18 @@ export default function AboutPage() {
         <div className="cite-box">
           <textarea className="cite-block" readOnly rows={4} value={apa} />
         </div>
+        <h3 className="section-title" style={{ marginTop: '1rem' }}>
+          Upstream sources
+        </h3>
+        <div className="cite-box">
+          <textarea className="cite-block" readOnly rows={3} value={cellgemmaCite} />
+        </div>
+        <div className="cite-box" style={{ marginTop: '0.75rem' }}>
+          <textarea className="cite-block" readOnly rows={4} value={tahoeCite} />
+        </div>
         <p className="muted tiny">
-          GitHub:{' '}
+          Tahoe-100M citation text follows the dataset card on Hugging Face (bioRxiv preprint;
+          no DOI listed on the card at the time of writing). GitHub:{' '}
           <a href={SITE.githubUrl} target="_blank" rel="noreferrer">
             {SITE.githubUrl}
           </a>
@@ -38,10 +54,24 @@ export default function AboutPage() {
         <h2 className="section-title">Upstream licenses</h2>
         <ul className="plain-list">
           <li>
-            CellGemma (<code>google/cellgemma-e4b</code>) — Google DeepMind, Apache 2.0
+            CellGemma (<code>google/cellgemma-e4b</code>) — Google DeepMind, Apache 2.0 ·{' '}
+            <a
+              href="https://gemma.ai/models/cellgemma/model-card/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              model card
+            </a>
           </li>
           <li>
-            Tahoe-100M (<code>tahoebio/Tahoe-100M</code>) — CC0
+            Tahoe-100M (<code>tahoebio/Tahoe-100M</code>) — CC0 ·{' '}
+            <a
+              href="https://huggingface.co/datasets/tahoebio/Tahoe-100M"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Hugging Face
+            </a>
           </li>
           <li>This repository — MIT</li>
         </ul>

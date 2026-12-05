@@ -128,8 +128,8 @@ export default function CellGemmaFlowSvg() {
       </svg>
 
       <figcaption className="landing-caption">
-        Conceptual illustration — Tahoe-100M is the real lab answer key; CellGemma takes the
-        test; this site grades the report card.
+        Conceptual illustration — Tahoe-100M is the real lab answer key; CellGemma makes
+        predictions; this site shows the validation scores.
       </figcaption>
     </figure>
   )

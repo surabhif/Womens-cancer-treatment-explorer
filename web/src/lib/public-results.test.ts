@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { summarizeValidation, type FailureCase, type ValidationMetric } from './results'
 
 const publicResults = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -84,7 +85,25 @@ describe('public results honesty (ready split layout)', () => {
     expect(total).toBe(96)
   })
 
-  it('lists nine honest failure cases including Olaparib 0.05 µM on every grid line', () => {
+  it('computes a site-wide summary from public validation data (no hardcoded scores)', () => {
+    const validation = JSON.parse(
+      readFileSync(join(publicResults, 'validation.json'), 'utf8'),
+    ) as { metrics: ValidationMetric[] }
+    const failures = JSON.parse(
+      readFileSync(join(publicResults, 'failures.json'), 'utf8'),
+    ) as { cases: FailureCase[] }
+    const summary = summarizeValidation(validation.metrics, failures.cases)
+    expect(summary.nMetrics).toBe(validation.metrics.length)
+    expect(summary.flaggedCount).toBe(failures.cases.length)
+    expect(summary.pearsonMin).toBeLessThanOrEqual(summary.pearsonMedian!)
+    expect(summary.pearsonMedian).toBeLessThanOrEqual(summary.pearsonMax!)
+    expect(summary.overlapZeroCount).toBe(
+      validation.metrics.filter((m) => m.top_gene_overlap === 0).length,
+    )
+    expect(summary.bottomShareLabel).toContain(`lowest ${failures.cases.length} of`)
+  })
+
+  it('lists lowest-scoring export cases including Olaparib 0.05 µM on every grid line', () => {
     const failures = JSON.parse(
       readFileSync(join(publicResults, 'failures.json'), 'utf8'),
     ) as {
@@ -115,5 +134,14 @@ describe('public results honesty (ready split layout)', () => {
     }
     expect(index.files.some((f) => f.cell_line === 'AN3 CA')).toBe(false)
     expect(index.files.some((f) => f.drug === 'Anastrozole')).toBe(false)
+  })
+
+  it('ships an og-image.png so social meta tags do not 404', () => {
+    const og = join(dirname(fileURLToPath(import.meta.url)), '../../public/og-image.png')
+    expect(existsSync(og)).toBe(true)
+    const bytes = readFileSync(og)
+    expect(bytes.subarray(0, 8)).toEqual(
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    )
   })
 })

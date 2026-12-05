@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import ResultsPage from './ResultsPage'
 import type { ResultsBundle } from '../lib/results'
-import { bundleFromParts } from '../lib/results'
+import { bundleFromParts, summarizeValidation } from '../lib/results'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,15 +39,22 @@ describe('ResultsPage ready failure display', () => {
     vi.clearAllMocks()
   })
 
-  it('lists known limitation failure cases from the ready bundle', () => {
+  it('lists lowest-scoring cases from the ready bundle without implying others passed', () => {
     const html = renderToStaticMarkup(
       createElement(MemoryRouter, null, createElement(ResultsPage)),
     )
-    expect(html).toContain('Known limitations')
+    const summary = summarizeValidation(
+      readyBundle.validation.metrics,
+      readyBundle.failures.cases,
+    )
+    expect(html).toContain(`Lowest ${summary.flaggedCount} of ${summary.nMetrics}`)
     expect(html).toContain('BT-474')
     expect(html).toContain('Olaparib')
-    expect(html).toMatch(/honest failure/i)
+    expect(html).toMatch(/averaged single-cell measurements/i)
+    expect(html).not.toContain('pseudobulk_differential_expression')
+    expect(html).toContain('All-conditions score summary')
     expect(html).toContain('run_fixture_ready_0001')
     expect(html).not.toContain('pending_precompute')
+    expect(html).not.toMatch(/Known limitations \(failure cases\)/)
   })
 })

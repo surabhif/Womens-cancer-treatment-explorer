@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { NavLink } from 'react-router-dom'
 import CellGemmaFlowSvg from '../components/landing/CellGemmaFlowSvg'
 import DishCompareSvg from '../components/landing/DishCompareSvg'
@@ -5,7 +6,10 @@ import DishVsPatientSvg from '../components/landing/DishVsPatientSvg'
 import GeneDimmerSvg from '../components/landing/GeneDimmerSvg'
 import StatusPill from '../components/landing/StatusPill'
 import GlossaryTip from '../components/GlossaryTip'
+import ValidationHonestyNote from '../components/ValidationHonestyNote'
+import { useResults } from '../hooks/useResults'
 import { SITE } from '../lib/constants'
+import { resultsArePending, summarizeValidation } from '../lib/results'
 
 const CELL_LINES = [
   { id: 'HEC-1-A', label: 'endometrial (uterus) cancer' },
@@ -38,12 +42,12 @@ const EXPLORE_LINKS = [
   {
     to: '/compare',
     title: 'Compare',
-    blurb: 'Line up two combinations side by side to spot how predictions shift across cells, drugs, or doses.',
+    blurb: 'View Pearson Δ and top-gene overlap as a cell-line × drug heatmap (pick one dose) plus a scatter plot of the two scores.',
   },
   {
     to: '/results',
     title: 'Results & Failures',
-    blurb: "Read the AI's report card against real Tahoe-100M lab measurements — including where it gets fooled.",
+    blurb: 'See the full score distribution vs Tahoe-100M measurements, plus the lowest-scoring conditions from this export.',
   },
   {
     to: '/glossary',
@@ -55,6 +59,15 @@ const EXPLORE_LINKS = [
 ] as const
 
 export default function HomePage() {
+  const results = useResults()
+  const summary = useMemo(() => {
+    if (results.status !== 'ready' || resultsArePending(results.bundle)) return null
+    return summarizeValidation(
+      results.bundle.validation.metrics,
+      results.bundle.failures.cases,
+    )
+  }, [results])
+
   return (
     <div className="fade-in landing-page">
       <section className="landing-hero" aria-labelledby="landing-hero-title">
@@ -69,22 +82,33 @@ export default function HomePage() {
           <span className="sign-up">(+)</span> or down <span className="sign-down">(−)</span>.
         </p>
         <p className="hero-lede hero-lede-follow">
-          Finally, grade those guesses against real{' '}
-          <GlossaryTip term="Tahoe-100M">Tahoe-100M</GlossaryTip> lab experiments — the public
-          answer key this site never invents.
+          Then score those predictions against real{' '}
+          <GlossaryTip term="Tahoe-100M">Tahoe-100M</GlossaryTip> lab measurements — the public
+          answer key this site never invents. In this run, agreement scores are low across the
+          full condition set (details below and on Results).
         </p>
         <div className="hero-actions">
           <NavLink className="btn" to="/explorer">
             Explore the 96 Combinations
           </NavLink>
           <NavLink className="btn secondary" to="/results">
-            See the AI&apos;s Report Card
+            See validation scores
           </NavLink>
         </div>
         <div className="hero-status-row">
           <StatusPill />
         </div>
       </section>
+
+      {summary ? (
+        <section className="landing-step" aria-labelledby="score-honesty">
+          <p className="step-kicker">Scoring honesty</p>
+          <h2 id="score-honesty" className="step-title">
+            How this run scored vs Tahoe measurements
+          </h2>
+          <ValidationHonestyNote summary={summary} />
+        </section>
+      ) : null}
 
       {/* Step 1 */}
       <section className="landing-step" aria-labelledby="step-genes">
@@ -133,7 +157,7 @@ export default function HomePage() {
       <section className="landing-step" aria-labelledby="step-ai">
         <p className="step-kicker">Step 3</p>
         <h2 id="step-ai" className="step-title">
-          How CellGemma AI helps — and why we grade it
+          How CellGemma AI helps — and why we score it
         </h2>
         <p>
           Real lab testing cannot try every cell × medicine × dose overnight. Google DeepMind&apos;s
@@ -145,8 +169,8 @@ export default function HomePage() {
         </p>
         <p className="landing-punchline">
           <strong>Tahoe-100M</strong> is the real lab answer key.{' '}
-          <strong>CellGemma</strong> is the AI taking the test. <strong>This site</strong> grades
-          the report card — including where the AI gets fooled.
+          <strong>CellGemma</strong> is the AI making predictions. <strong>This site</strong>{' '}
+          shows the scores — including that agreement with measured data is low for this run.
         </p>
         <CellGemmaFlowSvg />
       </section>
@@ -157,7 +181,10 @@ export default function HomePage() {
         <h2 id="step-grid" className="step-title">
           What&apos;s inside the 96 combinations
         </h2>
-        <p className="grid-equation" aria-label="4 cell lines times 8 medicines times 3 doses equals 96 lab tests">
+        <p
+          className="grid-equation"
+          aria-label="4 cell lines times 8 medicines times 3 doses equals 96 model predictions"
+        >
           <span className="grid-eq-part">
             <strong>4</strong> Cell Lines
           </span>
@@ -177,7 +204,7 @@ export default function HomePage() {
             =
           </span>
           <span className="grid-eq-part grid-eq-total">
-            <strong>96</strong> Lab Tests
+            <strong>96</strong> Predictions
           </span>
         </p>
 

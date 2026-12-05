@@ -245,11 +245,92 @@ export function findFailureCase(
 }
 
 export function topGenesForChart(condition: Condition, limit = 12): GeneScore[] {
-  const up = condition.top_up.slice(0, Math.ceil(limit / 2))
-  const down = condition.top_down.slice(0, Math.floor(limit / 2))
+  const half = Math.floor(limit / 2)
+  const up = condition.top_up.slice(0, half)
+  const down = condition.top_down.slice(0, half)
   return [...up, ...down]
 }
 
 export function conditionCount(bundle: Pick<ResultsBundle, 'manifest' | 'index'>): number {
   return bundle.index.n_conditions ?? bundle.manifest.n_conditions ?? 0
+}
+
+/** Site-wide validation summary — every number comes from the loaded metrics/failures. */
+export interface ValidationSummary {
+  nMetrics: number
+  pearsonMin: number | null
+  pearsonMedian: number | null
+  pearsonMax: number | null
+  overlapZeroCount: number
+  flaggedCount: number
+  /** Notebook rule: bottom ~10% via scored[:max(5, len//10)]. */
+  bottomShareLabel: string
+}
+
+function medianOf(sorted: number[]): number | null {
+  if (sorted.length === 0) return null
+  const mid = Math.floor(sorted.length / 2)
+  if (sorted.length % 2 === 1) return sorted[mid]!
+  return (sorted[mid - 1]! + sorted[mid]!) / 2
+}
+
+export function summarizeValidation(
+  metrics: ValidationMetric[],
+  failures: FailureCase[] = [],
+): ValidationSummary {
+  const pearsons = metrics
+    .map((m) => m.pearson_delta)
+    .filter((v): v is number => typeof v === 'number')
+    .sort((a, b) => a - b)
+  const overlapZeroCount = metrics.filter(
+    (m) => typeof m.top_gene_overlap === 'number' && m.top_gene_overlap === 0,
+  ).length
+  const n = metrics.length
+  const expectedBottom = n > 0 ? Math.max(5, Math.floor(n / 10)) : 0
+  const flaggedCount = failures.length
+  const bottomShareLabel =
+    n > 0
+      ? `lowest ${flaggedCount} of ${n} (bottom ~10%; notebook rule scored[:max(5, len//10)] → ${expectedBottom})`
+      : 'no scored conditions yet'
+
+  return {
+    nMetrics: n,
+    pearsonMin: pearsons.length ? pearsons[0]! : null,
+    pearsonMedian: medianOf(pearsons),
+    pearsonMax: pearsons.length ? pearsons[pearsons.length - 1]! : null,
+    overlapZeroCount,
+    flaggedCount,
+    bottomShareLabel,
+  }
+}
+
+/** Turn raw export notes into readable copy (never invents scores). */
+export function plainLanguageNote(note: string | undefined | null): string | undefined {
+  if (!note) return undefined
+  return note
+    .replaceAll(
+      'pseudobulk_differential_expression',
+      'averaged single-cell measurements (pseudobulk differential expression)',
+    )
+    .replaceAll('honest failure case', 'lowest-scoring case in this export')
+}
+
+export function formatPearson(value: number | null | undefined, digits = 4): string {
+  return typeof value === 'number' ? value.toFixed(digits) : '—'
+}
+
+/** Heatmap / compare cell identity — always include dose so keys stay unique. */
+export function conditionKey(
+  cellLine: string,
+  drug: string,
+  doseUm: number | string | undefined,
+): string {
+  return `${cellLine}__${drug}__${doseUm ?? 'na'}`
+}
+
+export function filterMetricsByDose(
+  metrics: ValidationMetric[],
+  doseUm: number,
+): ValidationMetric[] {
+  return metrics.filter((m) => m.dose_um === doseUm)
 }
