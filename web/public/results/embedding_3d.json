@@ -1,0 +1,1166 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_20261205T043411Z_deff3d09",
+  "n_conditions": 96,
+  "n_common_genes": 16337,
+  "variance_explained": {
+    "pc1": 0.0746271,
+    "pc2": 0.06215739,
+    "pc3": 0.0457885,
+    "total": 0.18257299
+  },
+  "points": [
+    {
+      "cell_line": "BT-474",
+      "drug": "Alpelisib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06012509,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.20297631,
+        -0.36831872,
+        -0.44923565
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Alpelisib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.0310754,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.63411018,
+        -0.1885973,
+        -0.33914561
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Alpelisib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.06345639,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.13031749,
+        -0.28152787,
+        -0.63253882
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Doxorubicin",
+      "dose_um": 0.05,
+      "pearson_delta": 0.05273649,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.1886736,
+        -0.42237301,
+        -0.17411782
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Doxorubicin",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05707346,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.36494176,
+        0.001942,
+        -0.19414262
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Doxorubicin",
+      "dose_um": 5.0,
+      "pearson_delta": 0.08904487,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.57395444,
+        0.25362215,
+        0.26383282
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 0.05,
+      "pearson_delta": 0.05425373,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.0585587,
+        -0.26898419,
+        -0.46068262
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "pearson_delta": 0.03284378,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.23745305,
+        -0.23318595,
+        -0.4359082
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 5.0,
+      "pearson_delta": 0.02765168,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.07072864,
+        -0.036001,
+        -0.06001238
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.03363527,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.07090559,
+        -0.20648545,
+        -0.69845684
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.023422,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.65641008,
+        -0.08363293,
+        -0.24291659
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Lapatinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.08970504,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.42823628,
+        -0.04058617,
+        -0.35917564
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Neratinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06360256,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.34411724,
+        0.26850373,
+        0.46892354
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Neratinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.06216824,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.24618131,
+        0.49264464,
+        0.49772685
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Neratinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.0765277,
+      "top_gene_overlap": 0.01020408,
+      "xyz": [
+        0.12335891,
+        0.40590906,
+        0.65611712
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.00263712,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.5209858,
+        0.01561517,
+        -0.78366259
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Olaparib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.02485244,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.14045956,
+        -0.27955387,
+        -0.66441801
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Olaparib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.01648367,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.6500168,
+        0.2695002,
+        0.15127539
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Paclitaxel",
+      "dose_um": 0.05,
+      "pearson_delta": 0.04490064,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.1494959,
+        -1.54281363,
+        -0.09946456
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Paclitaxel",
+      "dose_um": 0.5,
+      "pearson_delta": 0.03657456,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.47181941,
+        -1.96260572,
+        0.06599102
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Paclitaxel",
+      "dose_um": 5.0,
+      "pearson_delta": 0.04502555,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.7055507,
+        -1.83406684,
+        0.1641303
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Palbociclib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.0552121,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.23327009,
+        0.00171267,
+        -0.2299276
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Palbociclib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.06683346,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.04801093,
+        0.06832425,
+        -0.09290247
+      ]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Palbociclib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.07345925,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.6168999,
+        0.24912724,
+        0.22321144
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Alpelisib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.05104495,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.02403117,
+        -0.23368893,
+        -0.31508973
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Alpelisib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.04026707,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.43352635,
+        -0.01716602,
+        -0.12535325
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Alpelisib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.04038834,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.12581229,
+        -0.11209089,
+        -0.2984234
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Doxorubicin",
+      "dose_um": 0.05,
+      "pearson_delta": 0.04814229,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.60598897,
+        0.14308359,
+        -0.01351326
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Doxorubicin",
+      "dose_um": 0.5,
+      "pearson_delta": 0.07416642,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.15154327,
+        0.25039368,
+        -0.1248961
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Doxorubicin",
+      "dose_um": 5.0,
+      "pearson_delta": 0.0570531,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -1.26962433,
+        0.6461662,
+        0.15664541
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Fulvestrant",
+      "dose_um": 0.05,
+      "pearson_delta": 0.07533082,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.00778396,
+        -0.29025152,
+        -0.12820451
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "pearson_delta": 0.02937225,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.24720482,
+        0.12551577,
+        -0.21269482
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Fulvestrant",
+      "dose_um": 5.0,
+      "pearson_delta": 0.03281925,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.62761621,
+        0.26820421,
+        -0.20037093
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Lapatinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.03636157,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.49353572,
+        0.13777919,
+        -0.30911064
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Lapatinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.06680564,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.21283929,
+        -0.00241415,
+        -0.12507786
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Lapatinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.04734561,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.96661679,
+        0.36995249,
+        -0.09638036
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Neratinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.03254293,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.3133923,
+        0.4344585,
+        0.59882522
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Neratinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.04223893,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.04503248,
+        0.51756239,
+        0.47789289
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Neratinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.04282905,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.03791486,
+        0.44876145,
+        0.4931105
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.00450171,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -1.05102028,
+        0.56545332,
+        0.21052352
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Olaparib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.04142024,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.28968589,
+        -0.01294545,
+        0.09556369
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Olaparib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.02596183,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -1.34776611,
+        0.64413704,
+        0.21271902
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Paclitaxel",
+      "dose_um": 0.05,
+      "pearson_delta": 0.03865607,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.20690069,
+        -0.83060794,
+        0.09474185
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Paclitaxel",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05038676,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.02800539,
+        -0.9674888,
+        0.12085948
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Paclitaxel",
+      "dose_um": 5.0,
+      "pearson_delta": 0.03035028,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.20593253,
+        -1.24995432,
+        0.42709621
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Palbociclib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.05149435,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.30895801,
+        0.33230635,
+        0.13790157
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Palbociclib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.07234099,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.1726439,
+        -0.04417339,
+        0.02214203
+      ]
+    },
+    {
+      "cell_line": "C-33 A",
+      "drug": "Palbociclib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.04759492,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.94100604,
+        0.60067701,
+        0.12366076
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Alpelisib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06104059,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.24912304,
+        -0.04181972,
+        -0.39071316
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Alpelisib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05527652,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.65871788,
+        -0.06031137,
+        -0.37174253
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Alpelisib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.0608729,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.27055867,
+        -0.09761625,
+        -0.4353379
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Doxorubicin",
+      "dose_um": 0.05,
+      "pearson_delta": 0.05038365,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.03627663,
+        -0.06437858,
+        -0.61137213
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Doxorubicin",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05591952,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.50304018,
+        0.32568419,
+        -0.41411864
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Doxorubicin",
+      "dose_um": 5.0,
+      "pearson_delta": 0.06071049,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.70928236,
+        0.11583189,
+        -0.44420292
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Fulvestrant",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06971783,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.09660904,
+        0.03918758,
+        -0.32902721
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "pearson_delta": 0.02384962,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.02335996,
+        0.00341637,
+        -0.37099036
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Fulvestrant",
+      "dose_um": 5.0,
+      "pearson_delta": 0.01582235,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.46729875,
+        0.17932843,
+        -0.29200676
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Lapatinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.04587528,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.17842494,
+        0.0070617,
+        -0.6164284
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Lapatinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05362423,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        1.05045791,
+        0.07489247,
+        -0.50874987
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Lapatinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.0356929,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.11342968,
+        -0.08445085,
+        -0.18105403
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Neratinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06770437,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.21648944,
+        0.45496243,
+        0.40221505
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Neratinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.0471196,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.09339114,
+        0.65021853,
+        0.5345004
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Neratinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.03358701,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.07292261,
+        0.54353865,
+        0.32431177
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.00108386,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.56934836,
+        0.39969849,
+        -0.61912686
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Olaparib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.04425225,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        1.30223412,
+        0.15603653,
+        -0.51278465
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Olaparib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.03461371,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.12617425,
+        -0.04048594,
+        -0.25399774
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Paclitaxel",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06019454,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.02416723,
+        -0.0613076,
+        -0.15636546
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Paclitaxel",
+      "dose_um": 0.5,
+      "pearson_delta": 0.06188241,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.0745121,
+        -0.25947774,
+        -0.11258679
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Paclitaxel",
+      "dose_um": 5.0,
+      "pearson_delta": 0.08218231,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -1.2614514,
+        -0.7315732,
+        0.47440148
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Palbociclib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.0505927,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.7883995,
+        0.50288026,
+        -0.14883909
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Palbociclib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.0544168,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        1.40481093,
+        0.02164252,
+        -0.43072859
+      ]
+    },
+    {
+      "cell_line": "HEC-1-A",
+      "drug": "Palbociclib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.08698106,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.02135002,
+        0.19171122,
+        -0.30685773
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Alpelisib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.05552518,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.25787771,
+        -0.05693813,
+        -0.20229321
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Alpelisib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05079088,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.62194091,
+        -0.0126623,
+        0.00523633
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Alpelisib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.0166784,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.16590225,
+        -0.29968093,
+        -0.01166225
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Doxorubicin",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06930611,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.27948563,
+        0.00503254,
+        0.24378831
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Doxorubicin",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05402513,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.70838845,
+        0.25476594,
+        0.27985894
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Doxorubicin",
+      "dose_um": 5.0,
+      "pearson_delta": 0.05303714,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.52733925,
+        0.35844608,
+        0.33532886
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Fulvestrant",
+      "dose_um": 0.05,
+      "pearson_delta": 0.06923592,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.20309013,
+        0.02825792,
+        0.01437148
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "pearson_delta": 0.01104321,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.62986258,
+        -0.0768034,
+        -0.06314131
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Fulvestrant",
+      "dose_um": 5.0,
+      "pearson_delta": 0.06994877,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.02849067,
+        0.04688947,
+        0.46699458
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Lapatinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.0376052,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.27283742,
+        0.08464845,
+        -0.04431856
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Lapatinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.06178176,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        1.01820768,
+        0.26418876,
+        0.33186821
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Lapatinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.03113852,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.16298491,
+        0.3996952,
+        0.18136635
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Neratinib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.03180545,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.604145,
+        0.44794385,
+        0.70356895
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Neratinib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.04335215,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.57128636,
+        0.54189835,
+        0.68661395
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Neratinib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.06369989,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.16145091,
+        0.19012889,
+        0.77401865
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Olaparib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.00079471,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.119233,
+        0.09715201,
+        -0.18893527
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Olaparib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.05762626,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        1.26808821,
+        0.19255675,
+        0.26988279
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Olaparib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.02491561,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.48195137,
+        0.48515932,
+        0.19902055
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "dose_um": 0.05,
+      "pearson_delta": 0.04802507,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.35107063,
+        -0.0724894,
+        0.36811815
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "dose_um": 0.5,
+      "pearson_delta": 0.06140525,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.2840207,
+        -1.03975963,
+        1.43961091
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "dose_um": 5.0,
+      "pearson_delta": 0.03560894,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        0.10020846,
+        -1.11763447,
+        1.60124721
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Palbociclib",
+      "dose_um": 0.05,
+      "pearson_delta": 0.04927168,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.10276479,
+        0.35987661,
+        0.0961178
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Palbociclib",
+      "dose_um": 0.5,
+      "pearson_delta": 0.07780781,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        1.05465176,
+        0.24187365,
+        0.39925439
+      ]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Palbociclib",
+      "dose_um": 5.0,
+      "pearson_delta": 0.03390974,
+      "top_gene_overlap": 0.0,
+      "xyz": [
+        -0.44086432,
+        0.45094617,
+        0.08861858
+      ]
+    }
+  ]
+}

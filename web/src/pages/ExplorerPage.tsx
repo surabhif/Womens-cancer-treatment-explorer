@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import DivergingBarChart from '../charts/DivergingBarChart'
 import GlossaryTip from '../components/GlossaryTip'
 import PendingState from '../components/PendingState'
@@ -15,11 +16,37 @@ import {
   topGenesForChart,
 } from '../lib/results'
 
+function readExplorerParams(params: URLSearchParams): {
+  cellLine: string
+  drug: string
+  dose: number
+} {
+  const cellLine = params.get('cell_line')?.trim() || 'BT-474'
+  const drug = params.get('drug')?.trim() || 'Fulvestrant'
+  const rawDose = params.get('dose_um')
+  const parsed = rawDose != null ? Number(rawDose) : 0.5
+  const dose = Number.isFinite(parsed) ? parsed : 0.5
+  return { cellLine, drug, dose }
+}
+
 export default function ExplorerPage() {
   const state = useResults()
-  const [cellLine, setCellLine] = useState('BT-474')
-  const [drug, setDrug] = useState('Fulvestrant')
-  const [dose, setDose] = useState(0.5)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const initial = readExplorerParams(searchParams)
+  const [cellLine, setCellLine] = useState(initial.cellLine)
+  const [drug, setDrug] = useState(initial.drug)
+  const [dose, setDose] = useState(initial.dose)
+
+  const syncParams = (next: { cellLine: string; drug: string; dose: number }) => {
+    setSearchParams(
+      {
+        cell_line: next.cellLine,
+        drug: next.drug,
+        dose_um: String(next.dose),
+      },
+      { replace: true },
+    )
+  }
 
   const pending = state.status === 'ready' ? resultsArePending(state.bundle) : true
   const combo = usePredictionCombo(
@@ -69,7 +96,14 @@ export default function ExplorerPage() {
       <div className="controls-row panel">
         <label>
           Cell line
-          <select value={cellLine} onChange={(e) => setCellLine(e.target.value)}>
+          <select
+            value={cellLine}
+            onChange={(e) => {
+              const next = e.target.value
+              setCellLine(next)
+              syncParams({ cellLine: next, drug, dose })
+            }}
+          >
             {lines.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.id} — {c.tissue}
@@ -79,7 +113,14 @@ export default function ExplorerPage() {
         </label>
         <label>
           Drug
-          <select value={drug} onChange={(e) => setDrug(e.target.value)}>
+          <select
+            value={drug}
+            onChange={(e) => {
+              const next = e.target.value
+              setDrug(next)
+              syncParams({ cellLine, drug: next, dose })
+            }}
+          >
             {drugs.map((d) => (
               <option key={d.name} value={d.name}>
                 {d.name}
@@ -89,7 +130,14 @@ export default function ExplorerPage() {
         </label>
         <label>
           Dose (<span className="unit-micro">µM</span>)
-          <select value={dose} onChange={(e) => setDose(Number(e.target.value))}>
+          <select
+            value={dose}
+            onChange={(e) => {
+              const next = Number(e.target.value)
+              setDose(next)
+              syncParams({ cellLine, drug, dose: next })
+            }}
+          >
             {doses.map((d) => (
               <option key={d} value={d}>
                 {d}
