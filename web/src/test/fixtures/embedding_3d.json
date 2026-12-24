@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_fixture_embedding_0001",
+  "n_conditions": 6,
+  "n_common_genes": 12,
+  "variance_explained": {
+    "pc1": 0.075,
+    "pc2": 0.062,
+    "pc3": 0.046,
+    "total": 0.183
+  },
+  "points": [
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 0.05,
+      "pearson_delta": 0.05,
+      "top_gene_overlap": 0.0,
+      "xyz": [0.1, 0.2, -0.1]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 0.5,
+      "pearson_delta": 0.06,
+      "top_gene_overlap": 0.0,
+      "xyz": [0.2, 0.25, -0.05]
+    },
+    {
+      "cell_line": "BT-474",
+      "drug": "Fulvestrant",
+      "dose_um": 5.0,
+      "pearson_delta": 0.07,
+      "top_gene_overlap": 0.0,
+      "xyz": [0.35, 0.3, 0.0]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "dose_um": 0.05,
+      "pearson_delta": 0.02,
+      "top_gene_overlap": 0.0,
+      "xyz": [-0.2, -0.1, 0.3]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "dose_um": 0.5,
+      "pearson_delta": 0.03,
+      "top_gene_overlap": 0.0,
+      "xyz": [-0.25, -0.05, 0.35]
+    },
+    {
+      "cell_line": "HS-578T",
+      "drug": "Paclitaxel",
+      "dose_um": 5.0,
+      "pearson_delta": 0.04,
+      "top_gene_overlap": 0.0,
+      "xyz": [-0.4, 0.0, 0.4]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import Embedding3DScatter from '../charts/Embedding3DScatter'
 import HeatmapChart from '../charts/HeatmapChart'
 import ScatterPlot from '../charts/ScatterPlot'
 import PendingState from '../components/PendingState'
@@ -52,7 +53,8 @@ export default function ComparePage() {
         <h1>Compare</h1>
         <p>
           Browse validation scores as a cell-line × drug heatmap (one dose at a time) and a
-          scatter of Pearson Δ vs top-gene overlap for that dose.
+          scatter of Pearson Δ vs top-gene overlap for that dose. Below, explore CellGemma&apos;s
+          predicted perturbation space as a 3D PCA embedding of all 96 conditions.
         </p>
       </header>
 
@@ -112,6 +114,55 @@ export default function ComparePage() {
               />
             </div>
           </div>
+
+          <section
+            className="panel embedding-3d-section"
+            aria-labelledby="embedding-3d-title"
+          >
+            <h2 id="embedding-3d-title" className="section-title">
+              CellGemma&apos;s predicted perturbation space (3D PCA)
+            </h2>
+            <div className="honesty-callout" role="note">
+              <p className="honesty-kicker">What this plot is — and is not</p>
+              <p>
+                Each point is one of the 96 CellGemma <em>predicted</em> conditions (cell line ×
+                drug × dose), placed by PCA on the shared predicted gene log-fold-change vector —
+                not Tahoe-100M measured biology. Model-vs-observed Pearson Δ is low in this run,
+                and predicted responses across drugs are often highly correlated, so nearby points
+                reflect similarity in the model&apos;s output space, not proven clinical efficacy.
+                Research demo on cell lines — not for clinical use or personal treatment advice.
+              </p>
+            </div>
+
+            <details className="embedding-how-to">
+              <summary>How to read this 3D PCA</summary>
+              <div className="embedding-how-to-body">
+                <p>
+                  <strong>PCA</strong> (principal component analysis) finds a few axes that
+                  capture as much variation as possible across many genes. Here we keep the top
+                  three axes (PC1, PC2, PC3) so 96 high-dimensional predictions can be viewed in
+                  3D.
+                </p>
+                <p>
+                  <strong>Variance explained</strong> on each axis label (for example{' '}
+                  <code>PC1 (7.5%)</code>) is the share of total predicted-gene variation that
+                  axis accounts for. The three axes together explain only a modest fraction of
+                  the full gene space — that is expected and means a lot of structure is still
+                  “off-screen.”
+                </p>
+                <p>
+                  <strong>Clusters do not mean a treatment works.</strong> Points that sit near
+                  each other have similar <em>predicted</em> gene-change patterns. That can happen
+                  because drugs look alike to the model, doses move along a trajectory, or cell
+                  lines share background response — none of which equals clinical benefit. Use
+                  Explorer to inspect a condition; treat this view as a research map of
+                  predictions only.
+                </p>
+              </div>
+            </details>
+
+            <Embedding3DScatter />
+          </section>
         </>
       )}
     </div>

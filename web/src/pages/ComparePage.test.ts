@@ -97,3 +97,19 @@ describe('ComparePage dose handling', () => {
     expect(new Set(allKeys).size).toBe(allKeys.length)
   })
 })
+
+describe('ComparePage 3D PCA embedding section', () => {
+  it('renders predicted perturbation space framing alongside the heatmap', () => {
+    const html = renderToStaticMarkup(
+      createElement(MemoryRouter, null, createElement(ComparePage)),
+    )
+
+    expect(html).toMatch(/heatmap/i)
+    expect(html).toMatch(/CellGemma(&#x27;|'|’)s predicted perturbation space/i)
+    expect(html).toMatch(/How to read this 3D PCA/)
+    expect(html).toMatch(/not Tahoe-100M measured biology/i)
+    expect(html).toMatch(/not for clinical use or personal treatment advice/i)
+    // Scatter fetches embedding_3d.json in useEffect; SSR shows the loading shell
+    expect(html).toMatch(/Loading 3D PCA embedding/)
+  })
+})
